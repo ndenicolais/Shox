@@ -219,7 +219,10 @@ There is no shared or public data, no `collectionGroup` and no transaction. `Wri
 
 ```bash
 curl -s "https://firestore.googleapis.com/v1/projects/shox-bebd7/databases/(default)/documents/users"
+curl -s "https://firebasestorage.googleapis.com/v0/b/shox-bebd7.appspot.com/o"
 ```
+
+On Windows PowerShell use `curl.exe`, not the `curl` alias.
 
 ---
 
@@ -788,7 +791,7 @@ dev_dependencies:
 
 **Tests (`flutter test`):** in `test/`, grouped by what they cover:
 - Pure logic: `ShoesModel` (lenient parsing of malformed documents), `ShoesBackup` (ZIP round trip, validation errors, legacy JSON), `ShoesFilter`, `ShoesFormData`, `ShoesTextTranslations`, `L10n.parseLocale`, `ShoesGridLayout` (grid columns and sizes), `ChangelogService` (which changes to show after an update), `OnboardingStore` (flag default, persistence, key of older versions), `MaskRefinement` (background removal alpha, erosion and edge decontamination)
-- With mocks (`mocktail`): `AuthService` (user lookup on Firestore, session in `SharedPreferences` via `setMockInitialValues`), `LoginRepository` (email/password and Google Sign-In error mapping), `ShoesFormService` (add, edit, photo replacement and removal, favorite preserved), `AuthGuardService` (widget test with real GetX navigation: redirect on expired session, voluntary sign-out, public routes), controllers `ShoesController` (add, edit, delete, write order and clean-up when an upload or write fails), `BackupController` (backup with photos, restore order, rollback on failure, legacy photos), `DatabaseController` (statistics from a single read, empty collection, errors), `UserController` (profile and name loading, no deletion when re-authentication fails) and `UserRepository` (re-authentication credential and error mapping)
+- With mocks (`mocktail`): `AuthService` (session saved and cleared in `SharedPreferences` via `setMockInitialValues`), `LoginRepository` (email/password and Google Sign-In error mapping), `ShoesFormService` (add, edit, photo replacement and removal, favorite preserved), `AuthGuardService` (widget test with real GetX navigation: redirect on expired session, voluntary sign-out, public routes), controllers `ShoesController` (add, edit, delete, write order and clean-up when an upload or write fails), `BackupController` (backup with photos, restore order, rollback on failure, legacy photos), `DatabaseController` (statistics from a single read, empty collection, errors), `UserController` (profile and name loading, no deletion when re-authentication fails) and `UserRepository` (re-authentication credential and error mapping)
 - Layout: shared widgets at 1.3 text scale (`test/common/widgets/text_scaling_test.dart`)
 - Onboarding screen (`test/common/screens/onboarding_screen_test.dart`): Skip and Get started call `onFinish`, a replay without `onFinish` pops, Next jumps when animations are disabled
 - Google sign-in section (`test/features/auth/widgets/google_sign_in_section_test.dart`): privacy notice shown in German at 1.3 text scale on a 320 px phone without overflow, the privacy button opens `/privacy-policy`
@@ -833,11 +836,13 @@ flutter doctor
 flutter run
 
 # Release APK (arm64, obfuscated, as in deploy_android.ps1)
-flutter build apk --release --target-platform android-arm64 --obfuscate --split-debug-info=symbols/v<version>
+flutter build apk --release --target-platform android-arm64 --obfuscate --split-debug-info=symbols/v<version>_b<build>
 
 # App Bundle (recommended for Google Play)
 flutter build appbundle --release
 ```
+
+**Release script:** releases are built with the local `deploy_android.ps1` (git-ignored, Windows PowerShell). It stops if `android/key.properties` is missing, reads `version: X.Y.Z+N` from `pubspec.yaml`, runs `flutter pub get` and the release command above, and renames the output to `build/app/outputs/flutter-apk/Shox_v<version>_b<build>.apk`, printing its size and the total time. The build is incremental; `.\deploy_android.ps1 -Clean` runs `flutter clean` first and is needed only after a Flutter, plugin, Gradle, AGP or Kotlin upgrade, or when a build fails for reasons unrelated to the change. `android/gradle.properties` enables the Gradle build cache and parallel builds and disables Jetifier, since no dependency still uses the `android.support` libraries.
 
 **Android toolchain:** AGP `9.1.1`, Gradle `9.3.1`, Kotlin `2.3.20` (`android/settings.gradle`, `android/gradle/wrapper/gradle-wrapper.properties`, `kotlin.version` in `android/gradle.properties`), JDK 17, `compileSdk 37` (required by `permission_handler_android`; it does not change runtime behavior, which follows `targetSdk = flutter.targetSdkVersion`). AGP 9.1 is the highest version Flutter 3.44 supports, and the first that resolves the `android-37.0` SDK platform. `android.builtInKotlin=false` and `android.newDsl=false` in `gradle.properties` keep the AGP 8 behavior: some plugins (`firebase_*`, `flutter_image_compress`, `image_gallery_saver_plus`) still apply the Kotlin Gradle Plugin, which Flutter flags as a warning at build time.
 
@@ -855,13 +860,14 @@ keyAlias=shox
 keyPassword=<key password>
 ```
 
-`storeFile` is resolved relative to `android/app/`, so an absolute path outside the repo is the safest choice. Without `key.properties` the release build falls back to the debug key and Gradle prints a warning. The keystore and its passwords must be backed up outside the repo: an APK signed with a different key cannot update an existing installation. The SHA-1 and SHA-256 fingerprints of the release key (`keytool -list -v -keystore <file> -alias shox`) must be registered in the Firebase console, otherwise Google sign-in fails on release builds.
+`storeFile` is resolved relative to `android/app/`, so an absolute path outside the repo is the safest choice. Without `key.properties` Gradle falls back to the debug key and prints a warning (`deploy_android.ps1` refuses to build in that case). The keystore and its passwords must be backed up outside the repo: an APK signed with a different key cannot update an existing installation. The SHA-1 and SHA-256 fingerprints of the release key (`keytool -list -v -keystore <file> -alias shox`) must be registered in the Firebase console, otherwise Google sign-in fails on release builds; the package and the release key are also registered in Play Console (`PLAY_CONSOLE_REGISTRATION.md`).
 
 **Notes:**
 - `android/local.properties` must not be committed (it contains local SDK paths)
 - The `build/` folder must not be committed (build output)
 - The version in `pubspec.yaml` is the single source of truth: the app reads it at runtime through `PackageInfo`
-- Background removal uses ML Kit Subject Segmentation: the model is not in the APK but is downloaded by Google Play services (at install time from the Play Store thanks to the `com.google.mlkit.vision.DEPENDENCIES` meta-data, otherwise on first use; meanwhile the app shows a dedicated message). Obfuscated arm64 release APK: ~23 MB. Builds with `--obfuscate --split-debug-info=symbols/v<version>` (see `deploy_android.ps1`) require keeping the symbols folder to decode stack traces
+- Background removal uses ML Kit Subject Segmentation: the model is not in the APK but is downloaded by Google Play services (at install time from the Play Store thanks to the `com.google.mlkit.vision.DEPENDENCIES` meta-data, otherwise on first use; meanwhile the app shows a dedicated message)
+- Obfuscated builds keep the Dart symbols in `symbols/v<version>_b<build>` (git-ignored, outside `build/` so `flutter clean` does not delete them): back up the folder of every release, it is needed to decode stack traces with `flutter symbolize`
 - README previews (local only, `tool/` is git-ignored): `flutter test tool/preview/generate_preview_test.dart` regenerates `images/shox_preview.png` (tilted phones) and the screens without system bars (540 px wide) in `images/screenshots/<name>.png` from `images/screenshots/<name>_raw.png` (1080x2392, git-ignored and kept locally). The script lives outside `test/`, so it does not run with `flutter test`
 
 ---
