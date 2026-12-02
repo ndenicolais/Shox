@@ -1434,6 +1434,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'In the statistics, the slice for white shoes now has a thin outline instead of disappearing into the background.';
 
   @override
+  String get changelog_v5_0_1_bullet_7 =>
+      'The Info screen has a fresher look: colored icons, clearer links and more breathing room.';
+
+  @override
   String get user_screen_total_shoes => 'Total Shoes';
 
   @override

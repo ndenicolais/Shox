@@ -1452,6 +1452,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Nelle statistiche la fetta delle scarpe bianche ha ora un bordo sottile invece di sparire nello sfondo.';
 
   @override
+  String get changelog_v5_0_1_bullet_7 =>
+      'La schermata Info ha un aspetto rinnovato: icone colorate, link più chiari e più spazio tra le sezioni.';
+
+  @override
   String get user_screen_total_shoes => 'Scarpe totali';
 
   @override

@@ -1462,6 +1462,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Dans les statistiques, la part des chaussures blanches a désormais un contour fin au lieu de disparaître dans le fond.';
 
   @override
+  String get changelog_v5_0_1_bullet_7 =>
+      'L’écran Info a un nouveau look : icônes colorées, liens plus clairs et plus d’espace entre les sections.';
+
+  @override
   String get user_screen_total_shoes => 'Total de chaussures';
 
   @override

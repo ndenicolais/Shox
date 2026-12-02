@@ -9,9 +9,8 @@ import 'package:shox/common/widgets/toast_widget.dart';
 import 'package:shox/core/routes/app_routes.dart';
 import 'package:shox/core/services/app_share_service.dart';
 import 'package:shox/core/utils/constants.dart';
-import 'package:shox/features/dashboard/widgets/dashboard_menu_item.dart';
+import 'package:shox/theme/app_colors.dart';
 import 'package:shox/l10n/app_localizations.dart';
-import 'package:shox/theme/app_radius.dart';
 import 'package:shox/theme/app_spacing.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -22,6 +21,12 @@ class InfoScreen extends StatefulWidget {
   @override
   State<InfoScreen> createState() => _InfoScreenState();
 }
+
+/// Gap around the description card and before the credits.
+const double _blockGap = AppSpacing.xl + AppSpacing.xxs;
+
+/// Icon badge shared by features and links: brand color at 12%.
+const double _badgeSize = 36;
 
 class _InfoScreenState extends State<InfoScreen> {
   String _version = '';
@@ -47,7 +52,7 @@ class _InfoScreenState extends State<InfoScreen> {
             padding: const EdgeInsets.all(AppSpacing.l),
             children: [
               _buildHeader(context),
-              const SizedBox(height: AppSpacing.xl),
+              const SizedBox(height: _blockGap),
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(AppSpacing.m),
@@ -73,7 +78,7 @@ class _InfoScreenState extends State<InfoScreen> {
               _buildFeatures(context),
               _sectionLabel(context, l10n.info_screen_links_title),
               _buildLinks(context),
-              const SizedBox(height: AppSpacing.xl),
+              const SizedBox(height: _blockGap),
               Text(
                 l10n.info_screen_made_by(AppConstants.developerName),
                 textAlign: TextAlign.center,
@@ -95,7 +100,12 @@ class _InfoScreenState extends State<InfoScreen> {
         const SizedBox(height: AppSpacing.s),
         Text(l10n.intro_title, style: textTheme.headlineMedium),
         const SizedBox(height: AppSpacing.xxs),
-        Text(l10n.intro_tagline, style: textTheme.bodyMedium),
+        Text(
+          l10n.intro_tagline,
+          style: textTheme.bodyMedium?.copyWith(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
+        ),
         if (_version.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.xxs),
           Text(l10n.info_screen_version(_version), style: textTheme.bodySmall),
@@ -113,7 +123,10 @@ class _InfoScreenState extends State<InfoScreen> {
         ),
         child: Text(
           title.toUpperCase(),
-          style: Theme.of(context).textTheme.labelSmall,
+          style: Theme.of(context)
+              .textTheme
+              .labelSmall
+              ?.copyWith(letterSpacing: 1.2),
         ),
       );
 
@@ -165,47 +178,47 @@ class _InfoScreenState extends State<InfoScreen> {
   Widget _buildLinks(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final rows = [
-      DashboardMenuItem(
+      _LinkRow(
         icon: MingCuteIcons.mgc_world_2_line,
         text: l10n.info_screen_link_website,
         onTap: () => _open(AppConstants.uriProjectPage),
-        trailing: const _ExternalLinkIcon(),
+        external: true,
       ),
-      DashboardMenuItem(
+      _LinkRow(
         icon: MingCuteIcons.mgc_share_2_line,
         text: l10n.info_screen_share_app,
         onTap: () => AppShareService.shareApp(l10n),
-        trailing: const _ExternalLinkIcon(),
+        external: true,
       ),
-      DashboardMenuItem(
+      _LinkRow(
         icon: MingCuteIcons.mgc_github_line,
         text: l10n.info_screen_link_source,
         onTap: () => _open(AppConstants.uriGithubLink),
-        trailing: const _ExternalLinkIcon(),
+        external: true,
       ),
-      DashboardMenuItem(
+      _LinkRow(
         icon: MingCuteIcons.mgc_user_3_line,
         text: l10n.info_screen_link_developer,
         onTap: () => _open(AppConstants.uriGithubProfile),
-        trailing: const _ExternalLinkIcon(),
+        external: true,
       ),
-      DashboardMenuItem(
+      _LinkRow(
         icon: MingCuteIcons.mgc_mail_line,
         text: l10n.info_screen_link_contact,
         onTap: () => _open(AppConstants.uriMail),
-        trailing: const _ExternalLinkIcon(),
+        external: true,
       ),
-      DashboardMenuItem(
+      _LinkRow(
         icon: MingCuteIcons.mgc_safe_lock_line,
         text: l10n.settings_screen_policy,
         onTap: () => Get.toNamed(AppRoutes.privacyPolicy),
       ),
-      DashboardMenuItem(
+      _LinkRow(
         icon: MingCuteIcons.mgc_book_6_line,
         text: l10n.info_screen_link_introduction,
         onTap: () => Get.toNamed(AppRoutes.introduction),
       ),
-      DashboardMenuItem(
+      _LinkRow(
         icon: MingCuteIcons.mgc_document_2_line,
         text: l10n.info_screen_link_licenses,
         onTap: () => showLicensePage(
@@ -228,7 +241,7 @@ class _InfoScreenState extends State<InfoScreen> {
             if (i > 0)
               const Divider(
                 height: 1,
-                indent: AppSpacing.m + 36 + AppSpacing.m,
+                indent: AppSpacing.m + _badgeSize + AppSpacing.m,
               ),
             rows[i],
           ],
@@ -252,14 +265,56 @@ class _InfoScreenState extends State<InfoScreen> {
   }
 }
 
-/// "Opens outside the app" arrow, instead of the chevron of internal pages.
-class _ExternalLinkIcon extends StatelessWidget {
-  const _ExternalLinkIcon();
+class _IconBadge extends StatelessWidget {
+  final IconData icon;
+
+  const _IconBadge(this.icon);
 
   @override
-  Widget build(BuildContext context) => Icon(
-        MingCuteIcons.mgc_arrow_right_up_line,
-        color: Theme.of(context).colorScheme.onSurfaceVariant,
+  Widget build(BuildContext context) => Container(
+        width: _badgeSize,
+        height: _badgeSize,
+        decoration: BoxDecoration(
+          color: AppColors.accent.withValues(alpha: 0.12),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Icon(icon, size: 20, color: AppColors.accent),
+      );
+}
+
+/// Link row: badge, bold title and an 18 px trailing icon, the ↗ arrow
+/// for what opens outside the app, the › chevron for internal pages.
+class _LinkRow extends StatelessWidget {
+  final IconData icon;
+  final String text;
+  final VoidCallback onTap;
+  final bool external;
+
+  const _LinkRow({
+    required this.icon,
+    required this.text,
+    required this.onTap,
+    this.external = false,
+  });
+
+  @override
+  Widget build(BuildContext context) => ListTile(
+        onTap: onTap,
+        contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.m),
+        leading: _IconBadge(icon),
+        title: Text(
+          text,
+          // Montserrat ships 400 and 700: titleSmall (15, bold) is the
+          // closest to the semibold link titles of the guide.
+          style: Theme.of(context).textTheme.titleSmall,
+        ),
+        trailing: Icon(
+          external
+              ? MingCuteIcons.mgc_arrow_right_up_line
+              : MingCuteIcons.mgc_right_line,
+          size: 18,
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
+        ),
       );
 }
 
@@ -278,15 +333,7 @@ class _FeatureCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              width: 36,
-              height: 36,
-              decoration: BoxDecoration(
-                color: theme.colorScheme.surface,
-                borderRadius: BorderRadius.circular(AppRadius.medium),
-              ),
-              child: Icon(icon, size: 20, color: theme.colorScheme.onSurface),
-            ),
+            _IconBadge(icon),
             const SizedBox(height: AppSpacing.s),
             Text(title, style: theme.textTheme.titleSmall),
             const SizedBox(height: AppSpacing.xxs),

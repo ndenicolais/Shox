@@ -2570,6 +2570,12 @@ abstract class AppLocalizations {
   /// **'In the statistics, the slice for white shoes now has a thin outline instead of disappearing into the background.'**
   String get changelog_v5_0_1_bullet_6;
 
+  /// No description provided for @changelog_v5_0_1_bullet_7.
+  ///
+  /// In en, this message translates to:
+  /// **'The Info screen has a fresher look: colored icons, clearer links and more breathing room.'**
+  String get changelog_v5_0_1_bullet_7;
+
   /// No description provided for @user_screen_total_shoes.
   ///
   /// In en, this message translates to:

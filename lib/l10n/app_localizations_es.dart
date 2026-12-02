@@ -1449,6 +1449,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'En las estadísticas, la porción de los zapatos blancos tiene ahora un borde fino en lugar de desaparecer en el fondo.';
 
   @override
+  String get changelog_v5_0_1_bullet_7 =>
+      'La pantalla de Info tiene un aspecto renovado: iconos de color, enlaces más claros y más espacio entre secciones.';
+
+  @override
   String get user_screen_total_shoes => 'Total de zapatos';
 
   @override

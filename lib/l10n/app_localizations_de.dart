@@ -1449,6 +1449,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'In den Statistiken hat das Segment für weiße Schuhe jetzt einen dünnen Rand, statt im Hintergrund zu verschwinden.';
 
   @override
+  String get changelog_v5_0_1_bullet_7 =>
+      'Der Info-Bildschirm hat einen frischeren Look: farbige Symbole, klarere Links und mehr Abstand zwischen den Bereichen.';
+
+  @override
   String get user_screen_total_shoes => 'Schuhe gesamt';
 
   @override
