@@ -238,13 +238,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get validator_password_required => 'Password is required';
 
   @override
-  String get permission_storage_denied => 'Storage permission denied';
-
-  @override
-  String get permission_storage_toast =>
-      'Grant storage permission from settings';
-
-  @override
   String get home_screen_welcome_text => 'Hello';
 
   @override
@@ -827,14 +820,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get policy_section_use_text =>
-      'Data is used only to make the app work: sign you in, save and show your collection, compute statistics and generate the files you export. We do not use it for profiling or advertising.';
+      'Data is used only to make the app work: sign you in, save and show your collection, compute statistics and generate the files you export. The legal basis is the performance of the service you request by creating an account (art. 6(1)(b) GDPR). We do not use it for profiling or advertising.';
 
   @override
   String get policy_section_storage_title => 'Where it is stored';
 
   @override
   String get policy_section_storage_text =>
-      'Account, collection and photos are stored on Google Firebase (Authentication, Cloud Firestore and Cloud Storage), a service by Google LLC that may process data outside the European Union with the safeguards set out in its terms. Your data is tied to your account and is not visible to other users.';
+      'Account, collection and photos are stored on Google Firebase (Authentication, Cloud Firestore and Cloud Storage), a service by Google LLC that may process data outside the European Union with the safeguards set out in its terms. Your data is tied to your account and is not visible to other users. Apart from Firebase and Google sign-in, Shox sends your data to no other service: links to external pages and the share sheet open only when you tap them.';
 
   @override
   String get policy_section_device_title => 'On-device processing';
@@ -848,7 +841,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get policy_section_permissions_text =>
-      '• Camera and photos: to take or pick shoe and profile pictures.\n• Storage: to save photos to the gallery and exported files.\n• Internet: to sync your account and collection.';
+      '• Photos and camera: pictures are chosen with the system photo picker or taken with the camera app; Shox receives only the picture you pick and never asks for access to your whole gallery.\n• Storage (Android 9 and earlier only): to save photos to the gallery and exported files.\n• Internet: to sync your account and collection.';
 
   @override
   String get policy_section_retention_title => 'Retention and deletion';
@@ -1423,6 +1416,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get changelog_v5_0_1_bullet_2 =>
       'The “What\'s new” window now shows only the changes since the version you last used, never the whole history again.';
+
+  @override
+  String get changelog_v5_0_1_bullet_3 =>
+      'Shox no longer asks for access to your photos: you pick a picture with the system photo picker, and the unused fingerprint permissions have been removed.';
+
+  @override
+  String get changelog_v5_0_1_bullet_4 =>
+      'Deleting your account now also removes the photos uploaded with very old versions of the app and the account data saved on your phone.';
+
+  @override
+  String get changelog_v5_0_1_bullet_5 =>
+      'Updated privacy policy: it now states the legal basis for using your data and explains how photos are chosen.';
 
   @override
   String get user_screen_total_shoes => 'Total Shoes';

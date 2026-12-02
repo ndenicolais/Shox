@@ -243,13 +243,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get validator_password_required => 'Le mot de passe est requis';
 
   @override
-  String get permission_storage_denied => 'Permission de stockage refusée';
-
-  @override
-  String get permission_storage_toast =>
-      'Accordez la permission de stockage depuis les paramètres';
-
-  @override
   String get home_screen_welcome_text => 'Bonjour';
 
   @override
@@ -846,14 +839,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get policy_section_use_text =>
-      'Les données servent uniquement au fonctionnement de l’application : vous connecter, enregistrer et afficher votre collection, calculer les statistiques et générer les fichiers que vous exportez. Nous ne les utilisons pas pour du profilage ni de la publicité.';
+      'Les données servent uniquement au fonctionnement de l’application : vous connecter, enregistrer et afficher votre collection, calculer les statistiques et générer les fichiers que vous exportez. La base juridique est l’exécution du service que vous demandez en créant un compte (art. 6, paragraphe 1, point b du RGPD). Nous ne les utilisons pas pour du profilage ni de la publicité.';
 
   @override
   String get policy_section_storage_title => 'Lieu de conservation';
 
   @override
   String get policy_section_storage_text =>
-      'Le compte, la collection et les photos sont conservés sur Google Firebase (Authentication, Cloud Firestore et Cloud Storage), un service de Google LLC qui peut traiter des données hors de l’Union européenne avec les garanties prévues par ses conditions. Vos données sont liées à votre compte et ne sont pas visibles par les autres utilisateurs.';
+      'Le compte, la collection et les photos sont conservés sur Google Firebase (Authentication, Cloud Firestore et Cloud Storage), un service de Google LLC qui peut traiter des données hors de l’Union européenne avec les garanties prévues par ses conditions. Vos données sont liées à votre compte et ne sont pas visibles par les autres utilisateurs. En dehors de Firebase et de la connexion Google, Shox n’envoie vos données à aucun autre service : les liens vers des pages externes et le partage ne s’ouvrent que lorsque vous les touchez.';
 
   @override
   String get policy_section_device_title => 'Traitement sur l’appareil';
@@ -867,7 +860,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get policy_section_permissions_text =>
-      '• Appareil photo et photos : pour prendre ou choisir les images des chaussures et du profil.\n• Stockage : pour enregistrer les photos dans la galerie et les fichiers exportés.\n• Internet : pour synchroniser le compte et la collection.';
+      '• Photos et appareil photo : les images sont choisies avec le sélecteur de photos du système ou prises avec l’application appareil photo ; Shox ne reçoit que la photo que vous choisissez et ne demande jamais l’accès à toute votre galerie.\n• Stockage (Android 9 et versions antérieures uniquement) : pour enregistrer les photos dans la galerie et les fichiers exportés.\n• Internet : pour synchroniser le compte et la collection.';
 
   @override
   String get policy_section_retention_title => 'Conservation et suppression';
@@ -1451,6 +1444,18 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get changelog_v5_0_1_bullet_2 =>
       'La fenêtre « Nouveautés » affiche désormais uniquement les changements depuis la dernière version utilisée, jamais plus tout l\'historique.';
+
+  @override
+  String get changelog_v5_0_1_bullet_3 =>
+      'Shox ne demande plus l’accès à vos photos : vous choisissez l’image avec le sélecteur de photos du système, et les autorisations d’empreinte digitale, jamais utilisées, ont été supprimées.';
+
+  @override
+  String get changelog_v5_0_1_bullet_4 =>
+      'La suppression de votre compte efface désormais aussi les photos envoyées avec de très anciennes versions de l’application et les données du compte enregistrées sur le téléphone.';
+
+  @override
+  String get changelog_v5_0_1_bullet_5 =>
+      'Politique de confidentialité mise à jour : elle indique désormais la base juridique de l’utilisation de vos données et explique comment les photos sont choisies.';
 
   @override
   String get user_screen_total_shoes => 'Total de chaussures';

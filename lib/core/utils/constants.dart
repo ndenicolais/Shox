@@ -4,7 +4,7 @@ class AppConstants {
 
   /// Date shown as "last updated" in the privacy policy (in-app and
   /// PRIVACY.md must stay in sync).
-  static final DateTime privacyPolicyUpdatedAt = DateTime(2026, 10, 23);
+  static final DateTime privacyPolicyUpdatedAt = DateTime(2026, 12, 2);
 
   static final Uri uriMail = Uri(
     scheme: 'mailto',
@@ -29,6 +29,9 @@ class AppConstants {
   // SharedPreferences keys
   static const String prefsRememberMe = 'remember_me';
   static const String prefsUserId = 'user_id';
+
+  /// Written by older versions and never read: removed with the session.
+  static const String prefsLegacyUserName = 'user_name';
 
   /// Kept as `onboarding_completed` so users of older versions keep the flag.
   static const String prefsOnboardingSeen = 'onboarding_completed';

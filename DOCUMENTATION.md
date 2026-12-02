@@ -11,6 +11,7 @@
 3. [Project structure](#3-project-structure)
 4. [Data models](#4-data-models)
    - [Security rules](#security-rules)
+   - [Personal data inventory](#personal-data-inventory)
 5. [Screens and features](#5-screens-and-features)
    - [Intro, Onboarding and Welcome](#51-intro-onboarding-and-welcome)
    - [Auth — Authentication](#52-auth--authentication)
@@ -224,6 +225,20 @@ curl -s "https://firebasestorage.googleapis.com/v0/b/shox-bebd7.appspot.com/o"
 
 On Windows PowerShell use `curl.exe`, not the `curl` alias.
 
+### Personal data inventory
+
+Record of processing (GDPR art. 30) and the source of `PRIVACY.md`: every item below has a feature that needs it, and nothing else is collected. Controller: `AppConstants.developerName`, contact `AppConstants.developerEmail`. Legal basis: contract (art. 6(1)(b)), the service the user requests by creating an account. Minimum age: 14.
+
+| Data | Where | Purpose | Deleted |
+|---|---|---|---|
+| Email, name, profile photo, gender, registration date (`UserModel`) | Firebase Auth, `users/{uid}`, Storage `{uid}/users/` | Sign-in, profile, gender-specific categories | Account deletion |
+| Shoes: photo, brand, size, category, type, season, colors, notes, favorite, dates (`ShoesModel`) | `users/{uid}/shoes`, Storage `{uid}/shoes/` (legacy `shoes_images/{uid}/`) | The collection, statistics, exports | Deleting the shoe, account deletion |
+| Google name, email, photo | Received at Google sign-in, copied into the profile | Profile | Account deletion |
+| Session (`remember_me`, `user_id`), language, theme, onboarding seen, last seen changelog version, last backup date per uid | `SharedPreferences` on the device | Keep the user signed in, app preferences | Sign-out (session), account deletion (session, backup date), uninstall |
+| PDF and backup ZIP exports | `Download/Shox` on the device, share sheet only on user action | Export and portability | By the user |
+
+Network destinations: Firebase (Auth, Firestore, Storage) and Google sign-in; Google Play services downloads the ML Kit background removal model, and the photo is processed on the device. External links (project page, source code, GitHub profile, email, online policy) and the share sheet open only when the user taps them. No analytics, crash reporting or ads.
+
 ---
 
 ## 5. Screens and features
@@ -258,7 +273,7 @@ Full authentication flow through Firebase Auth.
 - **Privacy notice** (`PrivacyNotice`, GDPR art. 13): under the Google button, on both login and signup, "By continuing, you confirm that you are at least 14 years old and have read the privacy policy" (`auth_privacy_notice`) with a button that opens `/privacy-policy` without signing in. Google sign-in can create the account, so the notice sits with that button; no checkbox, because the legal basis is the contract
 
 **Shared service:** `lib/features/auth/services/auth_service.dart` (`AuthService`) centralizes the session logic shared by the login, signup and user repositories:
-- `saveSession(userId)` / `clearSession()` — saves and removes the local session (`remember_me`, `user_id` in `SharedPreferences`)
+- `saveSession(userId)` / `clearSession()` — saves and removes the local session (`remember_me`, `user_id` in `SharedPreferences`); `clearSession` also removes `user_name` (`AppConstants.prefsLegacyUserName`), a copy of the first name that older versions wrote and never read
 - No Firestore lookup by email: the security rules forbid querying the `users` collection (see [Security rules](#security-rules))
 
 **Session protection:**
@@ -440,9 +455,10 @@ Permanent account deletion flow, started from the profile screen (no dedicated p
 - Backup choice dialog (`showBackupChoiceDialog`): skip, or save a ZIP backup first (`BackupController.createBackup`, same file as Data management); a failed backup is reported but does not stop the confirmed deletion
 - **Re-authentication before anything is deleted:** Firebase refuses `user.delete()` without a recent sign-in (`requires-recent-login`), which would otherwise surface only after the data is already gone. `UserController.deleteAccount(password:)` first calls `UserRepository.reauthenticate`: email/password users type their password in `showDeletePasswordDialog` (`EmailAuthProvider.credential`), Google users go through the Google account picker (`GoogleAuthProvider.credential`). Errors are typed `AuthException`s: `invalid_credentials` (wrong password, toast `delete_account_screen_toast_wrong_password`), `reauth_cancelled` (picker closed, silently stops) and `reauth_failed`. `AuthGuardService.expectSignOut()` is called only after a successful re-authentication
 - Loader overlay on the profile screen while exporting and deleting
+- Deletion of the legacy photos first (`_deleteLegacyImages`): files uploaded before 2025 live in `shoes_images/{uid}/` and `profile_images/{uid}/`, which the rules do not let the app list, so they are found through the `imageUrl` of the shoes and the `userImage` of the profile and deleted with `refFromURL` (best effort: a file already gone is skipped). It runs before the documents are deleted, so a deletion that fails halfway can be retried
 - Deletion of all the user's Firestore documents (`shoes` and `history` subcollections in `WriteBatch`es of up to 500 deletes, then the profile document)
-- Deletion of all images from Firebase Storage
-- Deletion of the Firebase Auth account
+- Deletion of all images under `{uid}/shoes/` and `{uid}/users/` in Firebase Storage
+- Deletion of the Firebase Auth account, then of the data left on the device for that account: the session (`AuthService.clearSession`) and the last backup date (`AppConstants.prefsLastBackupPrefix` + uid)
 - Redirect to the welcome screen
 
 ---
@@ -502,7 +518,7 @@ The app uses **GetX** for state management and dependency injection. Every contr
 
 Handles every image operation before upload.
 
-- **`pickImage(source)`:** opens the image picker (camera or gallery) and automatically starts cropping and compression
+- **`pickImage(source)`:** opens the image picker (camera or gallery) and automatically starts cropping and compression. No permission is requested: the Android photo picker and the camera app hand over only the picture the user chooses. Compression (`flutter_image_compress`, `keepExif` off by default) re-encodes the file, dropping EXIF metadata such as GPS coordinates before upload; the profile photo goes through the same steps in `UserUpdateScreen`
 - **`cropImage(imageFile)`:** opens the `ImageCropper` editor with aspect ratio presets (original, square, 3:2, 4:3, 16:9)
 - **`compressImage(imageFile)`:** compresses the image to 70% quality with `FlutterImageCompress`; supports JPEG and PNG
 
@@ -814,7 +830,7 @@ dev_dependencies:
 | Minimum Android | API 24 (Android 7.0), required by ML Kit |
 | Recommended Android | API 26+ (Android 8.0) |
 | Architecture | 64-bit only (`arm64-v8a`) |
-| Storage permissions | Photo picker: `READ_MEDIA_IMAGES` on API 33+, `READ_EXTERNAL_STORAGE` (`maxSdkVersion="32"`) below. Saving the PDF, the backup and images: no permission on API 29+, `WRITE_EXTERNAL_STORAGE` (`maxSdkVersion="28"`) on API 24–28. The caps keep legacy permissions out of the newer Android versions that ignore them. `MANAGE_EXTERNAL_STORAGE` is not declared |
+| Storage permissions | Photo picking: none (system photo picker and camera app). Saving the PDF, the backup and images: no permission on API 29+, `WRITE_EXTERNAL_STORAGE` (`maxSdkVersion="28"`) on API 24–28. The cap keeps the legacy permission out of the newer Android versions that ignore it. `MANAGE_EXTERNAL_STORAGE` is not declared. `USE_BIOMETRIC` and `USE_FINGERPRINT`, added by `androidx.biometric` (a Credential Manager dependency), are removed with `tools:node="remove"`: the app never uses biometrics |
 | Package visibility | `<queries>` for `https` (`VIEW`) and `mailto` (`SENDTO`), needed by `url_launcher` on API 30+ for the Info links |
 | Google Play services | Required (Google sign-in and background removal model) |
 | Main platform | Android |

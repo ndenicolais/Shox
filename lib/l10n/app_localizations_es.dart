@@ -243,13 +243,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get validator_password_required => 'Password es requerido';
 
   @override
-  String get permission_storage_denied => 'Permiso de almacenamiento denegado';
-
-  @override
-  String get permission_storage_toast =>
-      'Concede el permiso de almacenamiento desde la configuración';
-
-  @override
   String get home_screen_welcome_text => 'Hola';
 
   @override
@@ -838,14 +831,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get policy_section_use_text =>
-      'Los datos solo sirven para que la app funcione: iniciar sesión, guardar y mostrar tu colección, calcular las estadísticas y generar los archivos que exportas. No los usamos para perfiles ni publicidad.';
+      'Los datos solo sirven para que la app funcione: iniciar sesión, guardar y mostrar tu colección, calcular las estadísticas y generar los archivos que exportas. La base jurídica es la prestación del servicio que solicitas al crear la cuenta (art. 6.1.b del RGPD). No los usamos para perfiles ni publicidad.';
 
   @override
   String get policy_section_storage_title => 'Dónde se guardan';
 
   @override
   String get policy_section_storage_text =>
-      'La cuenta, la colección y las fotos se guardan en Google Firebase (Authentication, Cloud Firestore y Cloud Storage), un servicio de Google LLC que puede tratar datos fuera de la Unión Europea con las garantías previstas en sus condiciones. Tus datos están vinculados a tu cuenta y no son visibles para otros usuarios.';
+      'La cuenta, la colección y las fotos se guardan en Google Firebase (Authentication, Cloud Firestore y Cloud Storage), un servicio de Google LLC que puede tratar datos fuera de la Unión Europea con las garantías previstas en sus condiciones. Tus datos están vinculados a tu cuenta y no son visibles para otros usuarios. Aparte de Firebase y el inicio de sesión con Google, Shox no envía tus datos a ningún otro servicio: los enlaces a páginas externas y la opción de compartir solo se abren cuando los tocas.';
 
   @override
   String get policy_section_device_title => 'Tratamiento en el dispositivo';
@@ -859,7 +852,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get policy_section_permissions_text =>
-      '• Cámara y fotos: para hacer o elegir las imágenes de los zapatos y del perfil.\n• Almacenamiento: para guardar fotos en la galería y los archivos exportados.\n• Internet: para sincronizar la cuenta y la colección.';
+      '• Fotos y cámara: las imágenes se eligen con el selector de fotos del sistema o se hacen con la app de cámara; Shox solo recibe la foto que eliges y nunca pide acceso a toda tu galería.\n• Almacenamiento (solo Android 9 y anteriores): para guardar fotos en la galería y los archivos exportados.\n• Internet: para sincronizar la cuenta y la colección.';
 
   @override
   String get policy_section_retention_title => 'Conservación y eliminación';
@@ -1438,6 +1431,18 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get changelog_v5_0_1_bullet_2 =>
       'La ventana «Novedades» ahora muestra solo los cambios desde la versión que usaste por última vez, nunca más todo el historial.';
+
+  @override
+  String get changelog_v5_0_1_bullet_3 =>
+      'Shox ya no pide acceso a tus fotos: eliges la imagen con el selector de fotos del sistema, y se han eliminado los permisos de huella digital, que no se usaban.';
+
+  @override
+  String get changelog_v5_0_1_bullet_4 =>
+      'Al eliminar tu cuenta ahora también se borran las fotos subidas con versiones muy antiguas de la app y los datos de la cuenta guardados en el teléfono.';
+
+  @override
+  String get changelog_v5_0_1_bullet_5 =>
+      'Política de privacidad actualizada: ahora indica la base jurídica para usar tus datos y explica cómo se eligen las fotos.';
 
   @override
   String get user_screen_total_shoes => 'Total de zapatos';

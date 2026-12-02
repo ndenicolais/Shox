@@ -19,5 +19,6 @@ class AuthService {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(AppConstants.prefsRememberMe);
     await prefs.remove(AppConstants.prefsUserId);
+    await prefs.remove(AppConstants.prefsLegacyUserName);
   }
 }

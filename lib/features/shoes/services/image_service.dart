@@ -7,7 +7,6 @@ import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:logger/logger.dart';
 import 'package:shox/core/utils/bg_remover.dart';
-import 'package:shox/core/utils/permission_helper.dart';
 
 class ImageService {
   final Logger _logger = Logger();
@@ -51,20 +50,16 @@ class ImageService {
   }
 
   Future<File?> pickImage(BuildContext context, ImageSource source) async {
-    File? selectedImage;
-    await requestStoragePermission(context, () async {
-      final XFile? pickedFile = await _picker.pickImage(source: source);
-      if (pickedFile != null) {
-        if (!context.mounted) return;
-        File? croppedImage = await cropImage(context, File(pickedFile.path));
-        if (croppedImage != null) {
-          selectedImage = await compressImage(croppedImage);
-        }
-      } else {
-        _logger.e("Error: no image selected");
-      }
-    });
-    return selectedImage;
+    // The system photo picker and camera app need no storage permission:
+    // the app only receives the single picture the user chooses.
+    final XFile? pickedFile = await _picker.pickImage(source: source);
+    if (pickedFile == null) {
+      _logger.i("No image selected");
+      return null;
+    }
+    if (!context.mounted) return null;
+    final File? croppedImage = await cropImage(context, File(pickedFile.path));
+    return croppedImage == null ? null : compressImage(croppedImage);
   }
 
   Future<File> compressImage(File imageFile) async {

@@ -16,7 +16,6 @@ import 'package:shox/common/widgets/app_bar_widget.dart';
 import 'package:shox/common/widgets/responsive_center_widget.dart';
 import 'package:shox/features/users/models/user_model.dart';
 import 'package:shox/features/users/controller/user_controller.dart';
-import 'package:shox/core/utils/permission_helper.dart';
 import 'package:shox/common/widgets/textfield_widget.dart';
 import 'package:shox/common/widgets/button_widget.dart';
 import 'package:shox/common/widgets/loader_widget.dart';
@@ -162,27 +161,26 @@ class UserUpdateScreenState extends State<UserUpdateScreen> {
   }
 
   Future<void> _pickImage() async {
-    await requestStoragePermission(context, () async {
-      final XFile? pickedFile =
-          await _picker.pickImage(source: ImageSource.gallery);
+    // The system photo picker needs no storage permission.
+    final XFile? pickedFile =
+        await _picker.pickImage(source: ImageSource.gallery);
 
-      if (pickedFile != null) {
-        File? croppedImage = await _cropImage(File(pickedFile.path));
-        if (croppedImage != null) {
-          File compressedImage = await _compressImage(croppedImage);
-          setState(() {
-            userImage = compressedImage;
-          });
-        } else {
-          if (_imageUrl != null) {
-            _userController.deleteUserImage(_imageUrl!);
-          }
-          userImage = croppedImage;
-        }
+    if (pickedFile != null) {
+      File? croppedImage = await _cropImage(File(pickedFile.path));
+      if (croppedImage != null) {
+        File compressedImage = await _compressImage(croppedImage);
+        setState(() {
+          userImage = compressedImage;
+        });
       } else {
-        _logger.i("Cropping deleted, image not updated");
+        if (_imageUrl != null) {
+          _userController.deleteUserImage(_imageUrl!);
+        }
+        userImage = croppedImage;
       }
-    });
+    } else {
+      _logger.i("Cropping deleted, image not updated");
+    }
   }
 
   Future<File> _compressImage(File imageFile) async {

@@ -6,6 +6,7 @@ import 'package:logger/logger.dart';
 import 'package:path/path.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shox/core/utils/app_exceptions.dart';
+import 'package:shox/core/utils/constants.dart';
 import 'package:shox/features/auth/services/auth_service.dart';
 import 'package:shox/features/auth/services/google_sign_in_service.dart';
 import 'package:shox/features/users/models/user_model.dart';
@@ -38,10 +39,7 @@ class UserRepository {
     try {
       final userDetails = await getUserDetails(user.uid);
       final name = userDetails?.userName ?? 'User';
-      final firstName = name.split(' ').first;
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setString('user_name', firstName);
-      return firstName;
+      return name.split(' ').first;
     } catch (e) {
       return 'User';
     }
@@ -166,6 +164,8 @@ class UserRepository {
       await _auth.signOut();
       await (await GoogleSignInService.instance()).signOut();
       await _authService.clearSession();
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove('${AppConstants.prefsLastBackupPrefix}${user.uid}');
     } catch (e) {
       throw Exception("Error while deleting: $e");
     }
@@ -177,6 +177,7 @@ class UserRepository {
   Future<void> deleteEntireUserCollection(String userId) async {
     try {
       final userDoc = _firestore.collection('users').doc(userId);
+      await _deleteLegacyImages(userId, userDoc);
       for (final String collection in ['shoes', 'history']) {
         final snapshot = await userDoc.collection(collection).get();
         final docs = snapshot.docs;
@@ -191,6 +192,30 @@ class UserRepository {
       await userDoc.delete();
     } catch (e) {
       throw Exception("Error during user document deletion: $e");
+    }
+  }
+
+  /// Photos uploaded by versions before 2025 live outside `{uid}/`
+  /// (`shoes_images/{uid}/`, `profile_images/{uid}/`) and cannot be listed,
+  /// so they are found through the documents that reference them. Runs
+  /// before the documents are deleted, so a failed deletion can be retried.
+  Future<void> _deleteLegacyImages(
+    String userId,
+    DocumentReference<Map<String, dynamic>> userDoc,
+  ) async {
+    final urls = <String>[
+      if ((await userDoc.get()).data()?['userImage'] case final String url) url,
+      for (final doc in (await userDoc.collection('shoes').get()).docs)
+        if (doc.data()['imageUrl'] case final String url) url,
+    ];
+    for (final url in urls) {
+      try {
+        final ref = _storage.refFromURL(url);
+        if (!ref.fullPath.startsWith('$userId/')) await ref.delete();
+      } catch (e) {
+        // Not a Storage URL, or the file is already gone.
+        _logger.w('Legacy image not deleted: $e');
+      }
     }
   }
 

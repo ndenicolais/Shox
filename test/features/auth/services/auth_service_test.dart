@@ -28,5 +28,15 @@ void main() {
       expect(prefs.getBool(AppConstants.prefsRememberMe), isNull);
       expect(prefs.getString(AppConstants.prefsUserId), isNull);
     });
+
+    test('clearSession removes the name saved by older versions', () async {
+      SharedPreferences.setMockInitialValues({
+        AppConstants.prefsLegacyUserName: 'Nicola',
+      });
+      await service.clearSession();
+
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString(AppConstants.prefsLegacyUserName), isNull);
+    });
   });
 }
