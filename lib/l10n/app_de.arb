@@ -202,7 +202,7 @@
   "data_management_export_text": "Erstelle einen PDF-Katalog deiner Sammlung zum Drucken oder Teilen.",
 
   "delete_account_screen_toast_success": "Konto gelöscht!",
-  "delete_account_screen_toast_error": "Fehler beim Löschen des Kontos:",
+  "delete_account_screen_toast_error": "Das Konto konnte nicht gelöscht werden. Bitte versuche es erneut.",
   "delete_account_screen_delete_dialog_title": "Konto löschen?",
   "delete_account_screen_delete_dialog_text": "Dein Profil, deine Schuhe und Fotos werden dauerhaft gelöscht. Dies kann nicht rückgängig gemacht werden.",
   "delete_account_screen_backup_title": "Sichere deine Daten",
@@ -448,6 +448,7 @@
   "changelog_v5_0_1_bullet_6": "In den Statistiken hat das Segment für weiße Schuhe jetzt einen dünnen Rand, statt im Hintergrund zu verschwinden.",
   "changelog_v5_0_1_bullet_7": "Der Info-Bildschirm hat einen frischeren Look: farbige Symbole, klarere Links und mehr Abstand zwischen den Bereichen.",
   "changelog_v5_0_1_bullet_8": "Überarbeitete Einführung: eine Willkommensseite, kürzere Texte, die zeigen, was die App wirklich kann, und eine neue Seite zu Sicherung und PDF-Export.",
+  "changelog_v5_0_1_bullet_9": "Wenn das Löschen des Kontos fehlschlägt, ist die Meldung jetzt verständlich und in deiner Sprache, ohne technische Details.",
   "user_screen_total_shoes": "Schuhe gesamt",
   "user_screen_member_since": "Mitglied seit",
   "user_screen_favorite_brand": "Lieblingsmarke",

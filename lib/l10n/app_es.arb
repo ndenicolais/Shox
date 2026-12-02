@@ -200,7 +200,7 @@
   "data_management_export_text": "Crea un catálogo PDF de tu colección para imprimir o compartir.",
 
   "delete_account_screen_toast_success": "¡Cuenta eliminada!",
-  "delete_account_screen_toast_error": "Error durante el proceso de eliminación:",
+  "delete_account_screen_toast_error": "No se pudo eliminar la cuenta. Inténtalo de nuevo.",
   "delete_account_screen_delete_dialog_title": "¿Eliminar la cuenta?",
   "delete_account_screen_delete_dialog_text": "Tu perfil, tus zapatos y tus fotos se eliminarán de forma permanente. Esta acción no se puede deshacer.",
   "delete_account_screen_backup_title": "Respalda Tus Datos",
@@ -446,6 +446,7 @@
   "changelog_v5_0_1_bullet_6": "En las estadísticas, la porción de los zapatos blancos tiene ahora un borde fino en lugar de desaparecer en el fondo.",
   "changelog_v5_0_1_bullet_7": "La pantalla de Info tiene un aspecto renovado: iconos de color, enlaces más claros y más espacio entre secciones.",
   "changelog_v5_0_1_bullet_8": "Introducción renovada: una página de bienvenida, textos más breves y fieles a lo que hace la app y una nueva página sobre copia de seguridad y exportación a PDF.",
+  "changelog_v5_0_1_bullet_9": "Si la eliminación de la cuenta falla, el mensaje ahora es claro y está en tu idioma, sin detalles técnicos.",
   "user_screen_total_shoes": "Total de zapatos",
   "user_screen_member_since": "Miembro desde",  "user_screen_favorite_brand": "Marca favorita",
   "user_screen_most_used_category": "Más usado",

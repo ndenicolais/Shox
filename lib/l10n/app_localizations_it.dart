@@ -674,7 +674,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get delete_account_screen_toast_error =>
-      'Errore durante il processo di eliminazione:';
+      'Impossibile eliminare l\'account. Riprova.';
 
   @override
   String get delete_account_screen_delete_dialog_title =>
@@ -1465,6 +1465,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get changelog_v5_0_1_bullet_8 =>
       'Introduzione rinnovata: una pagina di benvenuto, testi più brevi e fedeli a ciò che fa l\'app e una nuova pagina su backup ed export PDF.';
+
+  @override
+  String get changelog_v5_0_1_bullet_9 =>
+      'Se l\'eliminazione dell\'account non riesce, il messaggio ora è chiaro e nella tua lingua, senza dettagli tecnici.';
 
   @override
   String get user_screen_total_shoes => 'Scarpe totali';

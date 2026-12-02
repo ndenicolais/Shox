@@ -211,7 +211,7 @@
   "data_management_export_text": "Create a PDF catalog of your collection to print or share.",
 
   "delete_account_screen_toast_success": "Account deleted!",
-  "delete_account_screen_toast_error": "Error during the deletion process:",
+  "delete_account_screen_toast_error": "Couldn't delete the account. Please try again.",
   "delete_account_screen_delete_dialog_title": "Delete account?",
   "delete_account_screen_delete_dialog_text": "Your profile, shoes and photos will be permanently deleted. This cannot be undone.",
   "delete_account_screen_backup_title": "Backup Your Data",
@@ -462,6 +462,7 @@
   "changelog_v5_0_1_bullet_6": "In the statistics, the slice for white shoes now has a thin outline instead of disappearing into the background.",
   "changelog_v5_0_1_bullet_7": "The Info screen has a fresher look: colored icons, clearer links and more breathing room.",
   "changelog_v5_0_1_bullet_8": "A refreshed introduction: a welcome page, shorter texts that match what the app does, and a new page about backup and PDF export.",
+  "changelog_v5_0_1_bullet_9": "If deleting the account fails, the message is now clear and in your language, without technical details.",
   "user_screen_total_shoes": "Total Shoes",
   "user_screen_member_since": "Member Since",
   "user_screen_favorite_brand": "Favorite Brand",

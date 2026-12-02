@@ -672,7 +672,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get delete_account_screen_toast_error =>
-      'Fehler beim Löschen des Kontos:';
+      'Das Konto konnte nicht gelöscht werden. Bitte versuche es erneut.';
 
   @override
   String get delete_account_screen_delete_dialog_title => 'Konto löschen?';
@@ -1462,6 +1462,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get changelog_v5_0_1_bullet_8 =>
       'Überarbeitete Einführung: eine Willkommensseite, kürzere Texte, die zeigen, was die App wirklich kann, und eine neue Seite zu Sicherung und PDF-Export.';
+
+  @override
+  String get changelog_v5_0_1_bullet_9 =>
+      'Wenn das Löschen des Kontos fehlschlägt, ist die Meldung jetzt verständlich und in deiner Sprache, ohne technische Details.';
 
   @override
   String get user_screen_total_shoes => 'Schuhe gesamt';

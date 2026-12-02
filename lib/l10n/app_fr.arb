@@ -201,7 +201,7 @@
   "data_management_export_text": "Créez un catalogue PDF de votre collection à imprimer ou partager.",
 
   "delete_account_screen_toast_success": "Compte supprimé !",
-  "delete_account_screen_toast_error": "Erreur lors du processus de suppression :",
+  "delete_account_screen_toast_error": "Impossible de supprimer le compte. Veuillez réessayer.",
   "delete_account_screen_delete_dialog_title": "Supprimer le compte ?",
   "delete_account_screen_delete_dialog_text": "Votre profil, vos chaussures et vos photos seront définitivement supprimés. Cette action est irréversible.",
   "delete_account_screen_backup_title": "Sauvegardez Vos Données",
@@ -446,6 +446,7 @@
   "changelog_v5_0_1_bullet_6": "Dans les statistiques, la part des chaussures blanches a désormais un contour fin au lieu de disparaître dans le fond.",
   "changelog_v5_0_1_bullet_7": "L’écran Info a un nouveau look : icônes colorées, liens plus clairs et plus d’espace entre les sections.",
   "changelog_v5_0_1_bullet_8": "Introduction repensée : une page d’accueil, des textes plus courts et fidèles à ce que fait l’application, et une nouvelle page sur la sauvegarde et l’export PDF.",
+  "changelog_v5_0_1_bullet_9": "Si la suppression du compte échoue, le message est désormais clair et dans votre langue, sans détails techniques.",
   "user_screen_total_shoes": "Total de chaussures",
   "user_screen_member_since": "Membre depuis",
   "user_screen_favorite_brand": "Marque pr\u00e9f\u00e9r\u00e9e",

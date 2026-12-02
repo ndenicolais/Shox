@@ -41,6 +41,7 @@ final List<ChangelogEntry> changelogEntries = [
       ChangelogItem(ChangeType.fixed, (l) => l.changelog_v5_0_1_bullet_6),
       ChangelogItem(ChangeType.improved, (l) => l.changelog_v5_0_1_bullet_7),
       ChangelogItem(ChangeType.improved, (l) => l.changelog_v5_0_1_bullet_8),
+      ChangelogItem(ChangeType.fixed, (l) => l.changelog_v5_0_1_bullet_9),
     ],
   ),
   ChangelogEntry(

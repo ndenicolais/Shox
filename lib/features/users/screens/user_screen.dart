@@ -310,16 +310,21 @@ class UserScreenState extends State<UserScreen> {
       if (!mounted) return;
       setState(() => _isDeleting = false);
       if (e.code == 'reauth_cancelled') return;
+      // Technical details go to the log, never to the user.
+      if (e.code != 'invalid_credentials') {
+        _logger.e('Account deletion failed: ${e.message ?? e.code}');
+      }
       showErrorToast(
         context,
         e.code == 'invalid_credentials'
             ? l10n.delete_account_screen_toast_wrong_password
-            : '${l10n.delete_account_screen_toast_error} ${e.message ?? e.code}',
+            : l10n.delete_account_screen_toast_error,
       );
     } catch (e) {
+      _logger.e('Account deletion failed: $e');
       if (!mounted) return;
       setState(() => _isDeleting = false);
-      showErrorToast(context, '${l10n.delete_account_screen_toast_error} $e');
+      showErrorToast(context, l10n.delete_account_screen_toast_error);
     }
   }
 

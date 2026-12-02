@@ -200,7 +200,7 @@
   "data_management_export_text": "Crea un catalogo PDF della tua collezione da stampare o condividere.",
 
   "delete_account_screen_toast_success": "Account eliminato!",
-  "delete_account_screen_toast_error": "Errore durante il processo di eliminazione:",
+  "delete_account_screen_toast_error": "Impossibile eliminare l'account. Riprova.",
   "delete_account_screen_delete_dialog_title": "Eliminare l'account?",
   "delete_account_screen_delete_dialog_text": "Profilo, scarpe e foto verranno eliminati definitivamente. L'operazione non è reversibile.",
   "delete_account_screen_backup_title": "Esporta i Tuoi Dati",
@@ -446,6 +446,7 @@
   "changelog_v5_0_1_bullet_6": "Nelle statistiche la fetta delle scarpe bianche ha ora un bordo sottile invece di sparire nello sfondo.",
   "changelog_v5_0_1_bullet_7": "La schermata Info ha un aspetto rinnovato: icone colorate, link più chiari e più spazio tra le sezioni.",
   "changelog_v5_0_1_bullet_8": "Introduzione rinnovata: una pagina di benvenuto, testi più brevi e fedeli a ciò che fa l'app e una nuova pagina su backup ed export PDF.",
+  "changelog_v5_0_1_bullet_9": "Se l'eliminazione dell'account non riesce, il messaggio ora è chiaro e nella tua lingua, senza dettagli tecnici.",
   "user_screen_total_shoes": "Scarpe totali",
   "user_screen_member_since": "Iscritto dal",
   "user_screen_favorite_brand": "Marca preferita",

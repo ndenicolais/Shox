@@ -677,7 +677,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get delete_account_screen_toast_error =>
-      'Erreur lors du processus de suppression :';
+      'Impossible de supprimer le compte. Veuillez réessayer.';
 
   @override
   String get delete_account_screen_delete_dialog_title =>
@@ -1475,6 +1475,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get changelog_v5_0_1_bullet_8 =>
       'Introduction repensée : une page d’accueil, des textes plus courts et fidèles à ce que fait l’application, et une nouvelle page sur la sauvegarde et l’export PDF.';
+
+  @override
+  String get changelog_v5_0_1_bullet_9 =>
+      'Si la suppression du compte échoue, le message est désormais clair et dans votre langue, sans détails techniques.';
 
   @override
   String get user_screen_total_shoes => 'Total de chaussures';
