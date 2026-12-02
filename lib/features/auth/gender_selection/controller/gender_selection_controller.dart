@@ -26,7 +26,7 @@ class GenderSelectionController extends GetxController {
         'gender': gender,
       });
 
-      _logger.i("Gender '$gender' saved for user: $userEmail");
+      _logger.i("Gender saved");
 
       if (context.mounted) {
         showSuccessToast(

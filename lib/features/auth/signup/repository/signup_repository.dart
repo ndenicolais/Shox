@@ -35,7 +35,7 @@ class SignupRepository {
       rethrow;
     }
 
-    _logger.i("User successfully registered: ${newUser.userEmail}");
+    _logger.i("User successfully registered");
 
     await _firestore
         .collection('users')

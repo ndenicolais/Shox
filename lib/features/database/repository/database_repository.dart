@@ -85,7 +85,7 @@ class DatabaseRepository {
         }
       }
 
-      _logger.i('Successfully fetched user data for: $userName');
+      _logger.i('Successfully fetched user data');
       return {'userId': userId, 'name': userName, 'email': userEmail};
     } catch (e) {
       _logger.e('Error fetching user data: $e');

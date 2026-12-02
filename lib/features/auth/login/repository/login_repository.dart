@@ -36,7 +36,7 @@ class LoginRepository {
         password: password.trim(),
       );
 
-      _logger.i("User successfully logged: $email");
+      _logger.i("User successfully logged in");
 
       if (rememberMe) {
         await _authService.saveSession(userCredential.user?.uid);
