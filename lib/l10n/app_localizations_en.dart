@@ -1271,7 +1271,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get a11y_loading => 'Loading';
 
   @override
-  String get changelog_dialog_title => 'What\'s New';
+  String get changelog_dialog_title => 'What\'s new';
 
   @override
   String get changelog_dialog_close => 'Close';

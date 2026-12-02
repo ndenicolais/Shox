@@ -28,6 +28,7 @@ class ChangelogEntry {
       };
 }
 
+/// Newest version first.
 final List<ChangelogEntry> changelogEntries = [
   ChangelogEntry(
     version: '5.0.1',

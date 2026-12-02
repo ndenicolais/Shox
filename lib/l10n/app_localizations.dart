@@ -2321,7 +2321,7 @@ abstract class AppLocalizations {
   /// No description provided for @changelog_dialog_title.
   ///
   /// In en, this message translates to:
-  /// **'What\'s New'**
+  /// **'What\'s new'**
   String get changelog_dialog_title;
 
   /// No description provided for @changelog_dialog_close.
