@@ -1468,6 +1468,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wenn das Löschen des Kontos fehlschlägt, ist die Meldung jetzt verständlich und in deiner Sprache, ohne technische Details.';
 
   @override
+  String get changelog_v5_0_1_bullet_10 =>
+      'Fettschrift verwendet jetzt das echte Montserrat Bold: Titel, Schaltflächen und Beschriftungen wirken leichter und besser lesbar.';
+
+  @override
   String get user_screen_total_shoes => 'Schuhe gesamt';
 
   @override

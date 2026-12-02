@@ -1453,6 +1453,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'If deleting the account fails, the message is now clear and in your language, without technical details.';
 
   @override
+  String get changelog_v5_0_1_bullet_10 =>
+      'Bold text now uses the real Montserrat Bold: titles, buttons and labels look lighter and easier to read.';
+
+  @override
   String get user_screen_total_shoes => 'Total Shoes';
 
   @override

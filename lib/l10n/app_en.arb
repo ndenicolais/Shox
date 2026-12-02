@@ -463,6 +463,7 @@
   "changelog_v5_0_1_bullet_7": "The Info screen has a fresher look: colored icons, clearer links and more breathing room.",
   "changelog_v5_0_1_bullet_8": "A refreshed introduction: a welcome page, shorter texts that match what the app does, and a new page about backup and PDF export.",
   "changelog_v5_0_1_bullet_9": "If deleting the account fails, the message is now clear and in your language, without technical details.",
+  "changelog_v5_0_1_bullet_10": "Bold text now uses the real Montserrat Bold: titles, buttons and labels look lighter and easier to read.",
   "user_screen_total_shoes": "Total Shoes",
   "user_screen_member_since": "Member Since",
   "user_screen_favorite_brand": "Favorite Brand",

@@ -2600,6 +2600,12 @@ abstract class AppLocalizations {
   /// **'If deleting the account fails, the message is now clear and in your language, without technical details.'**
   String get changelog_v5_0_1_bullet_9;
 
+  /// No description provided for @changelog_v5_0_1_bullet_10.
+  ///
+  /// In en, this message translates to:
+  /// **'Bold text now uses the real Montserrat Bold: titles, buttons and labels look lighter and easier to read.'**
+  String get changelog_v5_0_1_bullet_10;
+
   /// No description provided for @user_screen_total_shoes.
   ///
   /// In en, this message translates to:

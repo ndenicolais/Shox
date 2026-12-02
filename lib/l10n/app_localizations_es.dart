@@ -1468,6 +1468,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Si la eliminación de la cuenta falla, el mensaje ahora es claro y está en tu idioma, sin detalles técnicos.';
 
   @override
+  String get changelog_v5_0_1_bullet_10 =>
+      'La negrita usa ahora la verdadera Montserrat Bold: títulos, botones y etiquetas se ven más ligeros y legibles.';
+
+  @override
   String get user_screen_total_shoes => 'Total de zapatos';
 
   @override

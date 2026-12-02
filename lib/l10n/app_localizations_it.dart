@@ -1471,6 +1471,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Se l\'eliminazione dell\'account non riesce, il messaggio ora è chiaro e nella tua lingua, senza dettagli tecnici.';
 
   @override
+  String get changelog_v5_0_1_bullet_10 =>
+      'Il grassetto usa ora il vero Montserrat Bold: titoli, bottoni ed etichette risultano più leggeri e leggibili.';
+
+  @override
   String get user_screen_total_shoes => 'Scarpe totali';
 
   @override

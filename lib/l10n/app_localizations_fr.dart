@@ -1481,6 +1481,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Si la suppression du compte échoue, le message est désormais clair et dans votre langue, sans détails techniques.';
 
   @override
+  String get changelog_v5_0_1_bullet_10 =>
+      'Le gras utilise désormais la vraie police Montserrat Bold : titres, boutons et libellés sont plus légers et plus lisibles.';
+
+  @override
   String get user_screen_total_shoes => 'Total de chaussures';
 
   @override
