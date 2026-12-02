@@ -643,7 +643,7 @@ If anything fails in steps 2–3, what was already uploaded or written is rolled
 
 **Font:** Montserrat (regular 400 + bold 700), bundled as a local asset and registered in `pubspec.yaml` as a single `Montserrat` family with both weights, used by the theme (`ThemeData.fontFamily` and `TextTheme`); bold text uses `FontWeight.w700`. No `google_fonts` dependency or runtime download. The PDF export loads the font files by path. Montserrat is under the SIL Open Font License 1.1, which must ship with the font: `assets/fonts/OFL.txt` is bundled and `main()` registers it in `LicenseRegistry` (`_registerFontLicenses`), so it appears in the open source licenses page.
 
-**App icon:** generated with [flutter_launcher_icons](https://pub.dev/packages/flutter_launcher_icons) from the `assets/images/app_logo.png` logo (a shoe on a box). There are three derived variants, produced by the local script `tool/icons/generate_icons.ps1` (see `ICON_GENERATION_GUIDE.md`):
+**App icon:** generated with [flutter_launcher_icons](https://pub.dev/packages/flutter_launcher_icons) from the `assets/images/app_logo.png` logo (1024×1024, transparent; a shoe on a box). There are three derived variants, produced by the local script `tool/icons/generate_icons.ps1` (see `ICON_GENERATION_GUIDE.md`):
 - `assets/images/app_icon_legacy.png` — icon for Android < 8.0, logo at 64% on a rounded square filled with the app background color (old launchers apply no mask or background)
 - `assets/images/app_icon_foreground.png` — foreground for the adaptive icon (Android 8.0+), logo at 62% of the canvas to respect the system mask's safe zone
 - `assets/images/app_icon_monochrome.png` — monochrome layer for themed icons (Android 13+), same geometry as the foreground; only its alpha is used, the system tints it
@@ -658,6 +658,8 @@ flutter_launcher_icons:
   adaptive_icon_foreground: "assets/images/app_icon_foreground.png"
   adaptive_icon_monochrome: "assets/images/app_icon_monochrome.png"
 ```
+The same script writes the icons used outside the app to `images/icons/` (outside `assets/`, so not in the APK): `icon_512.png` (Play Console store listing, portfolio page), `icon_192.png` (portfolio touch icon), `oauth_logo_120.png` (Google Auth Platform → Branding) and `favicon_32.png` (portfolio favicon). After regenerating them, upload them again where they are used.
+
 Regenerate after changing the logo: run the script, then `dart run flutter_launcher_icons`. The manifest uses `@mipmap/launcher_icon`; the Flutter template's `mipmap-*/ic_launcher.png` were removed.
 
 **Supported themes:**
