@@ -12,7 +12,7 @@ visual statistics, PDF export and full backups — in 5 languages, with light an
 [![Release](https://img.shields.io/github/v/release/ndenicolais/Shox?style=flat-square&color=DA7C72&label=release)](https://github.com/ndenicolais/Shox/releases/latest)
 [![Platform](https://img.shields.io/badge/platform-Android%207.0%2B-342E25?style=flat-square&logo=android&logoColor=white)](#requirements)
 [![Flutter](https://img.shields.io/badge/Flutter-3.44%2B-02569B?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev)
-[![License](https://img.shields.io/badge/license-MIT-E09F7A?style=flat-square)](LICENSE.md)
+[![License](https://img.shields.io/badge/license-MIT-DA7C72?style=flat-square)](LICENSE.md)
 
 [**📥 Download the APK**](#download) · [Features](#features) · [Documentation](DOCUMENTATION.md) · [Privacy](PRIVACY.md)
 
@@ -54,7 +54,7 @@ visual statistics, PDF export and full backups — in 5 languages, with light an
 
 ## Download
 
-<a href="https://github.com/ndenicolais/Shox/releases/download/v5.0.0/Shox_v5.0.0.apk"><img src="https://img.shields.io/badge/Download-Shox%20v5.0.0%20APK-DA7C72?style=for-the-badge&logo=android&logoColor=white" alt="Download Shox v5.0.0 APK"></a>
+<a href="https://github.com/ndenicolais/Shox/releases/download/v5.0.0/Shox_v5.0.0.apk"><img src="https://img.shields.io/badge/Download-Shox%20v5.0.0%20APK-342E25?style=for-the-badge&logo=android&logoColor=white" alt="Download Shox v5.0.0 APK"></a>
 
 Shox is distributed as an APK on [GitHub Releases](https://github.com/ndenicolais/Shox/releases), not on the Play Store. It needs Android 7.0+ on a 64-bit (arm64) device with Google Play services.
 
@@ -115,8 +115,7 @@ lib/
 
 ### Requirements
 
-- Flutter SDK 3.44 or later (stable channel)
-- Dart SDK 3.12 or later (bundled with Flutter)
+- Flutter SDK 3.44 or later (Dart SDK 3.12 or later)
 - Android 7.0+ (API 24+), 64-bit (arm64), with Google Play services
 - Internet connection (for authentication and Firestore sync)
 - A configured `android/app/google-services.json` file
