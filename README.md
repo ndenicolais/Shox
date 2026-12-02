@@ -26,9 +26,9 @@ visual statistics, PDF export and full backups — in 5 languages, with light an
 
 ## Screenshots
 
-| Collection | Details | Add shoe | Statistics | Dashboard |
+| Collection | Details | Edit shoe | Statistics | Dashboard |
 |:---:|:---:|:---:|:---:|:---:|
-| <img src="images/screenshots/home.png" width="160" alt="Home"> | <img src="images/screenshots/details.png" width="160" alt="Shoe details"> | <img src="images/screenshots/form.png" width="160" alt="Add shoe"> | <img src="images/screenshots/database.png" width="160" alt="Statistics"> | <img src="images/screenshots/dashboard.png" width="160" alt="Dashboard"> |
+| <img src="images/screenshots/home.png" width="160" alt="Home"> | <img src="images/screenshots/details.png" width="160" alt="Shoe details"> | <img src="images/screenshots/form.png" width="160" alt="Edit shoe"> | <img src="images/screenshots/database.png" width="160" alt="Statistics"> | <img src="images/screenshots/dashboard.png" width="160" alt="Dashboard"> |
 
 ---
 
