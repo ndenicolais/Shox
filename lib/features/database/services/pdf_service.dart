@@ -350,7 +350,7 @@ pw.Page _buildCreditsPage(_PdfStyle style, {required String version}) {
           ),
           pw.SizedBox(height: 10),
           for (final uri in [
-            AppConstants.uriGithubProfile,
+            AppConstants.uriProjectPage,
             AppConstants.uriGithubLink,
           ])
             pw.Padding(

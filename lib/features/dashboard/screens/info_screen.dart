@@ -7,6 +7,7 @@ import 'package:shox/common/widgets/logo_widget.dart';
 import 'package:shox/common/widgets/responsive_center_widget.dart';
 import 'package:shox/common/widgets/toast_widget.dart';
 import 'package:shox/core/routes/app_routes.dart';
+import 'package:shox/core/services/app_share_service.dart';
 import 'package:shox/core/utils/constants.dart';
 import 'package:shox/features/dashboard/widgets/dashboard_menu_item.dart';
 import 'package:shox/l10n/app_localizations.dart';
@@ -165,14 +166,26 @@ class _InfoScreenState extends State<InfoScreen> {
     final l10n = AppLocalizations.of(context)!;
     final rows = [
       DashboardMenuItem(
+        icon: MingCuteIcons.mgc_world_2_line,
+        text: l10n.info_screen_link_website,
+        onTap: () => _open(AppConstants.uriProjectPage),
+        trailing: const _ExternalLinkIcon(),
+      ),
+      DashboardMenuItem(
+        icon: MingCuteIcons.mgc_share_2_line,
+        text: l10n.info_screen_share_app,
+        onTap: () => AppShareService.shareApp(l10n),
+        trailing: const _ExternalLinkIcon(),
+      ),
+      DashboardMenuItem(
         icon: MingCuteIcons.mgc_github_line,
         text: l10n.info_screen_link_source,
         onTap: () => _open(AppConstants.uriGithubLink),
         trailing: const _ExternalLinkIcon(),
       ),
       DashboardMenuItem(
-        icon: MingCuteIcons.mgc_world_2_line,
-        text: l10n.info_screen_link_website,
+        icon: MingCuteIcons.mgc_user_3_line,
+        text: l10n.info_screen_link_developer,
         onTap: () => _open(AppConstants.uriGithubProfile),
         trailing: const _ExternalLinkIcon(),
       ),

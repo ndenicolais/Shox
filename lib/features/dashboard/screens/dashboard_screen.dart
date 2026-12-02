@@ -6,13 +6,12 @@ import 'package:get/get.dart';
 import 'package:logger/logger.dart';
 import 'package:ming_cute_icons/ming_cute_icons.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:shox/common/widgets/app_bar_widget.dart';
 import 'package:shox/common/widgets/responsive_center_widget.dart';
 import 'package:shox/common/widgets/changelog_dialog_widget.dart';
 import 'package:shox/core/constants/changelog.dart';
 import 'package:shox/core/routes/app_routes.dart';
-import 'package:shox/core/utils/constants.dart';
+import 'package:shox/core/services/app_share_service.dart';
 import 'package:shox/features/users/controller/user_controller.dart';
 import 'package:shox/features/dashboard/widgets/language_dropdown.dart';
 import 'package:shox/features/dashboard/widgets/dashboard_menu_item.dart';
@@ -129,9 +128,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 DashboardMenuItem(
                   icon: MingCuteIcons.mgc_share_2_line,
                   text: l10n.dashboard_share_app,
-                  onTap: () => SharePlus.instance.share(
-                    ShareParams(text: AppConstants.uriGithubLink.toString()),
-                  ),
+                  onTap: () => AppShareService.shareApp(l10n),
                   trailing: const SizedBox.shrink(),
                 ),
                 DashboardMenuItem(

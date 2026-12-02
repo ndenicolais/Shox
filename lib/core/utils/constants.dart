@@ -11,7 +11,11 @@ class AppConstants {
     path: developerEmail,
   );
   static final Uri uriGithubProfile =
-      Uri.parse('https://ndenicolais.github.io/');
+      Uri.parse('https://github.com/ndenicolais');
+
+  /// Portfolio page of the app: opened by "Project page", sent by "Share".
+  static final Uri uriProjectPage =
+      Uri.parse('https://ndenicolais.github.io/shox/');
   static final Uri uriGithubLink =
       Uri.parse('https://github.com/ndenicolais/Shox/');
   static final Uri uriGithubDocumentation =

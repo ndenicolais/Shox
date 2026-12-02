@@ -9,7 +9,7 @@ import 'package:shox/theme/app_theme.dart';
 
 Future<void> _pump(
   WidgetTester tester, {
-  Size size = const Size(400, 1600),
+  Size size = const Size(400, 2000),
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -45,7 +45,10 @@ void main() {
     await _pump(tester);
 
     expect(find.text('Version 9.9.9'), findsOneWidget);
+    expect(find.text('Project page'), findsOneWidget);
+    expect(find.text('Share Shox'), findsOneWidget);
     expect(find.text('Source code'), findsOneWidget);
+    expect(find.text('GitHub profile'), findsOneWidget);
     expect(find.text('Open source licenses'), findsOneWidget);
     expect(
       find.text('Designed and developed by ${AppConstants.developerName}'),
@@ -55,7 +58,7 @@ void main() {
   });
 
   testWidgets('lays out without overflow on a narrow phone', (tester) async {
-    await _pump(tester, size: const Size(320, 2000));
+    await _pump(tester, size: const Size(320, 2400));
     expect(tester.takeException(), isNull);
   });
 

@@ -1,7 +1,7 @@
 name: shox
 description: "A digital shoes wardrobe."
 publish_to: "none"
-version: 5.0.0+1
+version: 5.0.1+2
 
 environment:
   sdk: ^3.5.2

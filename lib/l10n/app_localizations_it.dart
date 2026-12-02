@@ -782,10 +782,21 @@ class AppLocalizationsIt extends AppLocalizations {
   String get info_screen_link_source => 'Codice sorgente';
 
   @override
-  String get info_screen_link_website => 'Sito dello sviluppatore';
+  String get info_screen_link_website => 'Pagina del progetto';
 
   @override
   String get info_screen_link_contact => 'Contatta lo sviluppatore';
+
+  @override
+  String get info_screen_link_developer => 'Profilo GitHub';
+
+  @override
+  String get info_screen_share_app => 'Condividi Shox';
+
+  @override
+  String info_screen_share_text(String url) {
+    return 'Prova Shox, il guardaroba digitale per le tue scarpe: $url';
+  }
 
   @override
   String get info_screen_link_introduction => 'Introduzione';
@@ -1422,6 +1433,14 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get changelog_v5_0_0_bullet_32 =>
       'Corrette diverse traduzioni: messaggi di errore completi, titolo dell\'informativa privacy tradotto e un tono coerente in tedesco, spagnolo e francese.';
+
+  @override
+  String get changelog_v5_0_1_bullet_1 =>
+      'In Info ci sono ora il link alla pagina del progetto Shox e al profilo GitHub dello sviluppatore, e condividendo Shox viene inviato un breve invito con la pagina del progetto.';
+
+  @override
+  String get changelog_v5_0_1_bullet_2 =>
+      'La finestra «Novità» mostra ora solo le modifiche dalla versione che hai usato l\'ultima volta, mai più l\'intera cronologia.';
 
   @override
   String get user_screen_total_shoes => 'Scarpe totali';

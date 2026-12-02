@@ -30,6 +30,13 @@ class ChangelogEntry {
 
 final List<ChangelogEntry> changelogEntries = [
   ChangelogEntry(
+    version: '5.0.1',
+    items: [
+      ChangelogItem(ChangeType.added, (l) => l.changelog_v5_0_1_bullet_1),
+      ChangelogItem(ChangeType.fixed, (l) => l.changelog_v5_0_1_bullet_2),
+    ],
+  ),
+  ChangelogEntry(
     version: '5.0.0',
     items: [
       ChangelogItem(ChangeType.added, (l) => l.changelog_v5_0_0_bullet_1),

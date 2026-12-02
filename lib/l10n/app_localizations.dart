@@ -1391,7 +1391,7 @@ abstract class AppLocalizations {
   /// No description provided for @info_screen_link_website.
   ///
   /// In en, this message translates to:
-  /// **'Developer website'**
+  /// **'Project page'**
   String get info_screen_link_website;
 
   /// No description provided for @info_screen_link_contact.
@@ -1399,6 +1399,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Contact the developer'**
   String get info_screen_link_contact;
+
+  /// No description provided for @info_screen_link_developer.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub profile'**
+  String get info_screen_link_developer;
+
+  /// No description provided for @info_screen_share_app.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Shox'**
+  String get info_screen_share_app;
+
+  /// No description provided for @info_screen_share_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Shox, the digital wardrobe for your shoes: {url}'**
+  String info_screen_share_text(String url);
 
   /// No description provided for @info_screen_link_introduction.
   ///
@@ -2527,6 +2545,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Several translations have been corrected: complete error messages, a translated privacy policy title and a consistent tone in German, Spanish and French.'**
   String get changelog_v5_0_0_bullet_32;
+
+  /// No description provided for @changelog_v5_0_1_bullet_1.
+  ///
+  /// In en, this message translates to:
+  /// **'Info now links to the Shox project page and to the developer\'s GitHub profile, and sharing Shox sends a short invite with the project page.'**
+  String get changelog_v5_0_1_bullet_1;
+
+  /// No description provided for @changelog_v5_0_1_bullet_2.
+  ///
+  /// In en, this message translates to:
+  /// **'The “What\'s new” window now shows only the changes since the version you last used, never the whole history again.'**
+  String get changelog_v5_0_1_bullet_2;
 
   /// No description provided for @user_screen_total_shoes.
   ///
