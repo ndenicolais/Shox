@@ -134,53 +134,65 @@ abstract class AppLocalizations {
   /// **'Unable to load user data'**
   String get intro_screen_load_data_error;
 
-  /// No description provided for @onboarding_first_title.
+  /// No description provided for @onboarding_welcome_title.
   ///
   /// In en, this message translates to:
-  /// **'Add'**
-  String get onboarding_first_title;
+  /// **'Welcome to Shox'**
+  String get onboarding_welcome_title;
 
-  /// No description provided for @onboarding_first_description.
+  /// No description provided for @onboarding_welcome_body.
   ///
   /// In en, this message translates to:
-  /// **'Add all your shoes to this digital box to always have them with you. Easily organize your collection and keep track of every pair you own at your fingertips.'**
-  String get onboarding_first_description;
+  /// **'Your digital shoe wardrobe: your whole collection in one app, always with you.'**
+  String get onboarding_welcome_body;
 
-  /// No description provided for @onboarding_second_title.
+  /// No description provided for @onboarding_collection_title.
   ///
   /// In en, this message translates to:
-  /// **'Filter'**
-  String get onboarding_second_title;
+  /// **'Your collection'**
+  String get onboarding_collection_title;
 
-  /// No description provided for @onboarding_second_description.
+  /// No description provided for @onboarding_collection_body.
   ///
   /// In en, this message translates to:
-  /// **'Filter your favorite shoes using advanced filters. Search by brand, model, color, and more, and discover all the features of your shoes in a snap.'**
-  String get onboarding_second_description;
+  /// **'Photograph every pair, with the background removed right on your phone, and add brand, size, colors, season and notes.'**
+  String get onboarding_collection_body;
 
-  /// No description provided for @onboarding_third_title.
+  /// No description provided for @onboarding_find_title.
   ///
   /// In en, this message translates to:
-  /// **'View'**
-  String get onboarding_third_title;
+  /// **'Find it fast'**
+  String get onboarding_find_title;
 
-  /// No description provided for @onboarding_third_description.
+  /// No description provided for @onboarding_find_body.
   ///
   /// In en, this message translates to:
-  /// **'View detailed cards of your shoes complete with all their features. From technical specifications to photos, explore every aspect of your shoes with an intuitive interface.'**
-  String get onboarding_third_description;
+  /// **'Search by brand, type, category or notes and filter by season, colors or favorites.'**
+  String get onboarding_find_body;
 
-  /// No description provided for @onboarding_fourth_title.
+  /// No description provided for @onboarding_stats_title.
   ///
   /// In en, this message translates to:
-  /// **'Explore'**
-  String get onboarding_fourth_title;
+  /// **'Statistics'**
+  String get onboarding_stats_title;
 
-  /// No description provided for @onboarding_fourth_description.
+  /// No description provided for @onboarding_stats_body.
   ///
   /// In en, this message translates to:
-  /// **'Explore various colorful charts that display detailed statistics about the total and the specifications of yours shoes in the database.'**
-  String get onboarding_fourth_description;
+  /// **'Charts by color, brand, category and type show what your collection is made of.'**
+  String get onboarding_stats_body;
+
+  /// No description provided for @onboarding_backup_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Always safe'**
+  String get onboarding_backup_title;
+
+  /// No description provided for @onboarding_backup_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Your shoes are saved to your account. Create a backup with all the photos or export a PDF catalogue whenever you want.'**
+  String get onboarding_backup_body;
 
   /// No description provided for @onboarding_next.
   ///
@@ -2575,6 +2587,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The Info screen has a fresher look: colored icons, clearer links and more breathing room.'**
   String get changelog_v5_0_1_bullet_7;
+
+  /// No description provided for @changelog_v5_0_1_bullet_8.
+  ///
+  /// In en, this message translates to:
+  /// **'A refreshed introduction: a welcome page, shorter texts that match what the app does, and a new page about backup and PDF export.'**
+  String get changelog_v5_0_1_bullet_8;
 
   /// No description provided for @user_screen_total_shoes.
   ///

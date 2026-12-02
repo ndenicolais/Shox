@@ -25,32 +25,39 @@ class AppLocalizationsDe extends AppLocalizations {
       'Benutzerdaten konnten nicht geladen werden';
 
   @override
-  String get onboarding_first_title => 'Füge';
+  String get onboarding_welcome_title => 'Willkommen bei Shox';
 
   @override
-  String get onboarding_first_description =>
-      'Füge alle deine Schuhe zu dieser digitalen Box hinzu, um sie immer bei dir zu haben. Organisiere deine Sammlung einfach und behalte den Überblick über jedes Paar, das du besitzt.';
+  String get onboarding_welcome_body =>
+      'Dein digitaler Schuhschrank: deine ganze Sammlung in einer App, immer dabei.';
 
   @override
-  String get onboarding_second_title => 'Filtern';
+  String get onboarding_collection_title => 'Deine Sammlung';
 
   @override
-  String get onboarding_second_description =>
-      'Filtern schnell deine Lieblingsschuhe mit erweiterten Filtern. Suche nach Marke, Modell, Farbe und mehr und entdecke alle Merkmale deiner Schuhe im Handumdrehen.';
+  String get onboarding_collection_body =>
+      'Fotografiere jedes Paar, der Hintergrund wird direkt auf dem Handy entfernt, und füge Marke, Größe, Farben, Saison und Notizen hinzu.';
 
   @override
-  String get onboarding_third_title => 'Anzeigen';
+  String get onboarding_find_title => 'Schnell gefunden';
 
   @override
-  String get onboarding_third_description =>
-      'Anzeigen dir detaillierte Karten deiner Schuhe mit allen ihren Merkmalen an. Von technischen Spezifikationen bis zu Fotos, erkunde jeden Aspekt deiner Schuhe mit einer intuitiven Benutzeroberfläche.';
+  String get onboarding_find_body =>
+      'Suche nach Marke, Typ, Kategorie oder Notizen und filtere nach Saison, Farben oder Favoriten.';
 
   @override
-  String get onboarding_fourth_title => 'Erkunde';
+  String get onboarding_stats_title => 'Statistiken';
 
   @override
-  String get onboarding_fourth_description =>
-      'Erkunde verschiedene farbige Diagramme, die detaillierte Statistiken über die Gesamtanzahl und die Spezifikationen deiner Schuhe in der Datenbank anzeigen.';
+  String get onboarding_stats_body =>
+      'Diagramme nach Farbe, Marke, Kategorie und Typ zeigen, woraus deine Sammlung besteht.';
+
+  @override
+  String get onboarding_backup_title => 'Immer sicher';
+
+  @override
+  String get onboarding_backup_body =>
+      'Deine Schuhe werden in deinem Konto gespeichert. Erstelle jederzeit eine Sicherung mit allen Fotos oder exportiere einen PDF-Katalog.';
 
   @override
   String get onboarding_next => 'Weiter';
@@ -1451,6 +1458,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get changelog_v5_0_1_bullet_7 =>
       'Der Info-Bildschirm hat einen frischeren Look: farbige Symbole, klarere Links und mehr Abstand zwischen den Bereichen.';
+
+  @override
+  String get changelog_v5_0_1_bullet_8 =>
+      'Überarbeitete Einführung: eine Willkommensseite, kürzere Texte, die zeigen, was die App wirklich kann, und eine neue Seite zu Sicherung und PDF-Export.';
 
   @override
   String get user_screen_total_shoes => 'Schuhe gesamt';

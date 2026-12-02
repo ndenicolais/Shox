@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:ming_cute_icons/ming_cute_icons.dart';
+import 'package:shox/common/widgets/logo_widget.dart';
+import 'package:shox/theme/app_colors.dart';
 import 'package:shox/theme/app_spacing.dart';
 import 'package:shox/l10n/app_localizations.dart';
 import 'package:shox/common/widgets/responsive_center_widget.dart';
@@ -93,64 +96,36 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       controller: _pageController,
                       itemCount: _pages.length,
                       onPageChanged: (i) => setState(() => _currentIndex = i),
-                      itemBuilder: (context, index) {
-                        final item = _pages[index];
-                        return Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Flexible(
-                              child: AspectRatio(
-                                aspectRatio: 1,
-                                child: Container(
-                                  padding: const EdgeInsets.all(AppSpacing.xl),
-                                  decoration: BoxDecoration(
-                                    color: theme.colorScheme.tertiaryFixed,
-                                    borderRadius:
-                                        BorderRadius.circular(AppRadius.hero),
-                                  ),
-                                  child: item.image,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(height: AppSpacing.xl),
-                            Text(
-                              item.title,
-                              textAlign: TextAlign.center,
-                              style: theme.textTheme.headlineMedium,
-                            ),
-                            const SizedBox(height: AppSpacing.s),
-                            Text(
-                              item.description,
-                              textAlign: TextAlign.center,
-                              style: theme.textTheme.bodyLarge?.copyWith(
-                                color: theme.colorScheme.onSurfaceVariant,
-                              ),
-                            ),
-                          ],
-                        );
-                      },
+                      itemBuilder: (context, index) =>
+                          _OnboardingPageView(page: _pages[index]),
                     ),
                   ),
                   const SizedBox(height: AppSpacing.xl),
                   Row(
                     children: [
                       Expanded(
-                        child: Row(
-                          children: List.generate(
-                            _pages.length,
-                            (i) => AnimatedContainer(
-                              duration: const Duration(milliseconds: 200),
-                              margin: const EdgeInsets.only(
-                                right: AppSpacing.xs,
-                              ),
-                              width: _currentIndex == i ? 24 : 8,
-                              height: 8,
-                              decoration: BoxDecoration(
-                                color: _currentIndex == i
-                                    ? theme.colorScheme.primary
-                                    : theme.colorScheme.outline,
-                                borderRadius:
-                                    BorderRadius.circular(AppRadius.pill),
+                        // Shrinks the dots instead of overflowing when a
+                        // long button label leaves little room.
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.centerLeft,
+                          child: Row(
+                            children: List.generate(
+                              _pages.length,
+                              (i) => AnimatedContainer(
+                                duration: const Duration(milliseconds: 200),
+                                margin: const EdgeInsets.only(
+                                  right: AppSpacing.xs,
+                                ),
+                                width: _currentIndex == i ? 24 : 8,
+                                height: 8,
+                                decoration: BoxDecoration(
+                                  color: _currentIndex == i
+                                      ? theme.colorScheme.primary
+                                      : theme.colorScheme.outline,
+                                  borderRadius:
+                                      BorderRadius.circular(AppRadius.pill),
+                                ),
                               ),
                             ),
                           ),
@@ -176,50 +151,112 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 }
 
+/// One page: a visual (logo, illustration or icon), a title and 2-3 lines.
 class OnboardingInfo {
   final String title;
   final String description;
-  final Image image;
+  final Widget visual;
 
-  OnboardingInfo({
+  const OnboardingInfo({
     required this.title,
     required this.description,
-    required this.image,
+    required this.visual,
   });
 }
 
+/// The pages, in order: what Shox is, then one page per main area, and
+/// backup last to make the user want to start.
 class OnboardingItems {
-  final BuildContext context;
-  late final List<OnboardingInfo> items;
+  final List<OnboardingInfo> items;
 
-  OnboardingItems(this.context) {
-    items = [
+  OnboardingItems(BuildContext context) : items = _build(context);
+
+  static List<OnboardingInfo> _build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return [
       OnboardingInfo(
-        title: AppLocalizations.of(context)!.onboarding_first_title,
-        description: AppLocalizations.of(context)!.onboarding_first_description,
-        image: Image.asset('assets/images/onboarding_add.png'),
+        title: l10n.onboarding_welcome_title,
+        description: l10n.onboarding_welcome_body,
+        visual: const LogoWidget(),
       ),
       OnboardingInfo(
-        title: AppLocalizations.of(context)!.onboarding_second_title,
-        description: AppLocalizations.of(
-          context,
-        )!
-            .onboarding_second_description,
-        image: Image.asset('assets/images/onboarding_filter.png'),
+        title: l10n.onboarding_collection_title,
+        description: l10n.onboarding_collection_body,
+        visual: Image.asset('assets/images/onboarding_add.png'),
       ),
       OnboardingInfo(
-        title: AppLocalizations.of(context)!.onboarding_third_title,
-        description: AppLocalizations.of(context)!.onboarding_third_description,
-        image: Image.asset('assets/images/onboarding_view.png'),
+        title: l10n.onboarding_find_title,
+        description: l10n.onboarding_find_body,
+        visual: Image.asset('assets/images/onboarding_filter.png'),
       ),
       OnboardingInfo(
-        title: AppLocalizations.of(context)!.onboarding_fourth_title,
-        description: AppLocalizations.of(
-          context,
-        )!
-            .onboarding_fourth_description,
-        image: Image.asset('assets/images/onboarding_graphs.png'),
+        title: l10n.onboarding_stats_title,
+        description: l10n.onboarding_stats_body,
+        visual: Image.asset('assets/images/onboarding_graphs.png'),
+      ),
+      OnboardingInfo(
+        title: l10n.onboarding_backup_title,
+        description: l10n.onboarding_backup_body,
+        visual: const FittedBox(
+          child: Icon(MingCuteIcons.mgc_safe_box_line, color: AppColors.accent),
+        ),
       ),
     ];
+  }
+}
+
+/// Scrollable so long texts and large system fonts never overflow; the
+/// visual takes at most half of the height and shrinks first.
+class _OnboardingPageView extends StatelessWidget {
+  const _OnboardingPageView({required this.page});
+
+  final OnboardingInfo page;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final side = constraints.maxWidth < constraints.maxHeight / 2
+            ? constraints.maxWidth
+            : constraints.maxHeight / 2;
+        return SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                ExcludeSemantics(
+                  child: Container(
+                    width: side,
+                    height: side,
+                    padding: const EdgeInsets.all(AppSpacing.xl),
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.tertiaryFixed,
+                      borderRadius: BorderRadius.circular(AppRadius.hero),
+                    ),
+                    child: page.visual,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.xl),
+                Text(
+                  page.title,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.headlineMedium,
+                ),
+                const SizedBox(height: AppSpacing.s),
+                Text(
+                  page.description,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
   }
 }

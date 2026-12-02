@@ -26,32 +26,39 @@ class AppLocalizationsFr extends AppLocalizations {
       'Impossible de charger les données utilisateur';
 
   @override
-  String get onboarding_first_title => 'Ajouter';
+  String get onboarding_welcome_title => 'Bienvenue dans Shox';
 
   @override
-  String get onboarding_first_description =>
-      'Ajoutez toutes vos chaussures à cette boîte numérique pour les avoir toujours avec vous. Organisez facilement votre collection et suivez chaque paire que vous possédez à portée de main.';
+  String get onboarding_welcome_body =>
+      'Votre dressing à chaussures numérique : toute votre collection dans une seule application, toujours avec vous.';
 
   @override
-  String get onboarding_second_title => 'Filtrer';
+  String get onboarding_collection_title => 'Votre collection';
 
   @override
-  String get onboarding_second_description =>
-      'Filtrer rapidement vos chaussures préférées en utilisant des filtres avancés. Recherchez par marque, modèle, couleur et plus encore, et découvrez toutes les caractéristiques de vos chaussures en un instant.';
+  String get onboarding_collection_body =>
+      'Photographiez chaque paire, avec l’arrière-plan supprimé directement sur le téléphone, et ajoutez marque, pointure, couleurs, saison et notes.';
 
   @override
-  String get onboarding_third_title => 'Afficher';
+  String get onboarding_find_title => 'Retrouvez vite';
 
   @override
-  String get onboarding_third_description =>
-      'Affichez des cartes détaillées de vos chaussures avec toutes leurs caractéristiques. Des spécifications techniques aux photos, explorez chaque aspect de vos chaussures avec une interface intuitive.';
+  String get onboarding_find_body =>
+      'Recherchez par marque, type, catégorie ou notes et filtrez par saison, couleurs ou favoris.';
 
   @override
-  String get onboarding_fourth_title => 'Explorer';
+  String get onboarding_stats_title => 'Statistiques';
 
   @override
-  String get onboarding_fourth_description =>
-      'Explorez divers graphiques colorés qui affichent des statistiques détaillées sur le total et les spécifications de vos chaussures dans la base de données.';
+  String get onboarding_stats_body =>
+      'Des graphiques par couleur, marque, catégorie et type montrent de quoi se compose votre collection.';
+
+  @override
+  String get onboarding_backup_title => 'Toujours en sécurité';
+
+  @override
+  String get onboarding_backup_body =>
+      'Vos chaussures sont enregistrées dans votre compte. Créez une sauvegarde avec toutes les photos ou exportez un catalogue PDF quand vous voulez.';
 
   @override
   String get onboarding_next => 'Suivant';
@@ -1464,6 +1471,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get changelog_v5_0_1_bullet_7 =>
       'L’écran Info a un nouveau look : icônes colorées, liens plus clairs et plus d’espace entre les sections.';
+
+  @override
+  String get changelog_v5_0_1_bullet_8 =>
+      'Introduction repensée : une page d’accueil, des textes plus courts et fidèles à ce que fait l’application, et une nouvelle page sur la sauvegarde et l’export PDF.';
 
   @override
   String get user_screen_total_shoes => 'Total de chaussures';
