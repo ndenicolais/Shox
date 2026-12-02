@@ -1445,6 +1445,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Datenschutzerklärung aktualisiert: Sie nennt jetzt die Rechtsgrundlage für die Nutzung deiner Daten und erklärt, wie Fotos ausgewählt werden.';
 
   @override
+  String get changelog_v5_0_1_bullet_6 =>
+      'In den Statistiken hat das Segment für weiße Schuhe jetzt einen dünnen Rand, statt im Hintergrund zu verschwinden.';
+
+  @override
   String get user_screen_total_shoes => 'Schuhe gesamt';
 
   @override

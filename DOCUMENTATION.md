@@ -404,6 +404,7 @@ Statistical analysis of the collection. The tiles and the four charts come from 
   - Distribution by **brand**
   - Distribution by **category**
   - Distribution by **type**
+- Slices with a luminance above 0.8 (white) get a 1 px `colorScheme.outline` border in `ShoesPieChart`, otherwise they would vanish on the white card
 - App bar shortcut to [Data management](#512-data-management), where the PDF export, backup and restore live
 
 ---
@@ -884,7 +885,7 @@ keyPassword=<key password>
 - The version in `pubspec.yaml` is the single source of truth: the app reads it at runtime through `PackageInfo`
 - Background removal uses ML Kit Subject Segmentation: the model is not in the APK but is downloaded by Google Play services (at install time from the Play Store thanks to the `com.google.mlkit.vision.DEPENDENCIES` meta-data, otherwise on first use; meanwhile the app shows a dedicated message)
 - Obfuscated builds keep the Dart symbols in `symbols/v<version>_b<build>` (git-ignored, outside `build/` so `flutter clean` does not delete them): back up the folder of every release, it is needed to decode stack traces with `flutter symbolize`
-- README previews (local only, `tool/` is git-ignored): `flutter test tool/preview/generate_preview_test.dart` regenerates `images/shox_preview.png` (tilted phones) and the screens without system bars (540 px wide) in `images/screenshots/<name>.png` from `images/screenshots/<name>_raw.png` (1080x2392, git-ignored and kept locally). The script lives outside `test/`, so it does not run with `flutter test`
+- README previews (local only, `tool/` is git-ignored): `flutter test tool/preview/generate_preview_test.dart` regenerates `images/shox_preview.png` (tilted phones) and the screens without system bars (540 px wide) in `images/screenshots/<name>.png` from `images/screenshots/<name>_raw.png` (1080x2392, git-ignored and kept locally). The script lives outside `test/`, so it does not run with `flutter test`. Banner order (left to right, the third in front): `form`, `details`, `home`, `dashboard`, `database`; the README gallery follows the reading order (`home`, `details`, `form`, `database`, `dashboard`). System bars measured on the 1080x2392 screenshots (gesture navigation): 108 px at the top, 70 px at the bottom (`_statusBarHeight`, `_navBarHeight`)
 
 ---
 

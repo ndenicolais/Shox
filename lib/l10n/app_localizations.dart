@@ -2564,6 +2564,12 @@ abstract class AppLocalizations {
   /// **'Updated privacy policy: it now states the legal basis for using your data and explains how photos are chosen.'**
   String get changelog_v5_0_1_bullet_5;
 
+  /// No description provided for @changelog_v5_0_1_bullet_6.
+  ///
+  /// In en, this message translates to:
+  /// **'In the statistics, the slice for white shoes now has a thin outline instead of disappearing into the background.'**
+  String get changelog_v5_0_1_bullet_6;
+
   /// No description provided for @user_screen_total_shoes.
   ///
   /// In en, this message translates to:

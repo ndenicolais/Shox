@@ -97,6 +97,7 @@ class _ShoesPieChartState<T> extends State<ShoesPieChart<T>> {
   }
 
   List<PieChartSectionData> _generateSections(double side) {
+    final outline = Theme.of(context).colorScheme.outline;
     final sortedData = List<T>.from(widget.chartData);
     sortedData.sort(
       (a, b) => widget.yValueMapper(b).compareTo(widget.yValueMapper(a)),
@@ -122,6 +123,10 @@ class _ShoesPieChartState<T> extends State<ShoesPieChart<T>> {
 
       return PieChartSectionData(
         color: color,
+        // White and near-white slices would vanish on the white card.
+        borderSide: color.computeLuminance() > 0.8
+            ? BorderSide(color: outline)
+            : BorderSide.none,
         value: value,
         title: '${value.toInt()}',
         radius: radius,

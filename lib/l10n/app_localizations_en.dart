@@ -1430,6 +1430,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Updated privacy policy: it now states the legal basis for using your data and explains how photos are chosen.';
 
   @override
+  String get changelog_v5_0_1_bullet_6 =>
+      'In the statistics, the slice for white shoes now has a thin outline instead of disappearing into the background.';
+
+  @override
   String get user_screen_total_shoes => 'Total Shoes';
 
   @override

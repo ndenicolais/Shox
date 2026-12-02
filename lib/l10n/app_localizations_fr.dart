@@ -1458,6 +1458,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Politique de confidentialité mise à jour : elle indique désormais la base juridique de l’utilisation de vos données et explique comment les photos sont choisies.';
 
   @override
+  String get changelog_v5_0_1_bullet_6 =>
+      'Dans les statistiques, la part des chaussures blanches a désormais un contour fin au lieu de disparaître dans le fond.';
+
+  @override
   String get user_screen_total_shoes => 'Total de chaussures';
 
   @override

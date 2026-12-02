@@ -441,6 +441,7 @@
   "changelog_v5_0_1_bullet_3": "Shox ya no pide acceso a tus fotos: eliges la imagen con el selector de fotos del sistema, y se han eliminado los permisos de huella digital, que no se usaban.",
   "changelog_v5_0_1_bullet_4": "Al eliminar tu cuenta ahora también se borran las fotos subidas con versiones muy antiguas de la app y los datos de la cuenta guardados en el teléfono.",
   "changelog_v5_0_1_bullet_5": "Política de privacidad actualizada: ahora indica la base jurídica para usar tus datos y explica cómo se eligen las fotos.",
+  "changelog_v5_0_1_bullet_6": "En las estadísticas, la porción de los zapatos blancos tiene ahora un borde fino en lugar de desaparecer en el fondo.",
   "user_screen_total_shoes": "Total de zapatos",
   "user_screen_member_since": "Miembro desde",  "user_screen_favorite_brand": "Marca favorita",
   "user_screen_most_used_category": "Más usado",

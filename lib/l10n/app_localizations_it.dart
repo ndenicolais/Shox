@@ -1448,6 +1448,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Privacy policy aggiornata: ora indica la base giuridica per l\'uso dei tuoi dati e spiega come vengono scelte le foto.';
 
   @override
+  String get changelog_v5_0_1_bullet_6 =>
+      'Nelle statistiche la fetta delle scarpe bianche ha ora un bordo sottile invece di sparire nello sfondo.';
+
+  @override
   String get user_screen_total_shoes => 'Scarpe totali';
 
   @override
