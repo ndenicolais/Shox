@@ -18,7 +18,7 @@ visual statistics, PDF export and full backups — in 5 languages, with light an
 
 <br>
 
-<img src="images/shox_preview.png" title="Shox 5.0.0" alt="Shox preview">
+<img src="images/shox_preview.png" title="Shox 5.0.1" alt="Shox preview">
 
 </div>
 
@@ -54,7 +54,7 @@ visual statistics, PDF export and full backups — in 5 languages, with light an
 
 ## Download
 
-<a href="https://github.com/ndenicolais/Shox/releases/download/v5.0.0/Shox_v5.0.0.apk"><img src="https://img.shields.io/badge/Download-Shox%20v5.0.0%20APK-342E25?style=for-the-badge&logo=android&logoColor=white" alt="Download Shox v5.0.0 APK"></a>
+<a href="https://github.com/ndenicolais/Shox/releases/download/v5.0.1/Shox_v5.0.1_b2.apk"><img src="https://img.shields.io/badge/Download-Shox%20v5.0.1%20APK-342E25?style=for-the-badge&logo=android&logoColor=white" alt="Download Shox v5.0.1 APK"></a>
 
 Shox is distributed as an APK on [GitHub Releases](https://github.com/ndenicolais/Shox/releases), not on the Play Store. It needs Android 7.0+ on a 64-bit (arm64) device with Google Play services.
 
